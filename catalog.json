@@ -206,5 +206,10 @@
       "name": "Встроенная техника",
       "unit": "компл."
     }
-  ]
+  ],
+  "delivery": {
+    "stairsPerFloorPerSection": 500,
+    "liftPerFloorPerSection": 200,
+    "currency": "RUB"
+  }
 }
