@@ -1,0 +1,47 @@
+{
+  "brand": "ZLATAHAUS",
+  "categories": [
+    {
+      "id": "kitchen",
+      "title": "Кухни на заказ",
+      "images": [
+        "images/kitchen-01.webp",
+        "images/kitchen-02.webp"
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "title": "Шкафы и гардеробные",
+      "images": [
+        "images/wardrobe-01.webp",
+        "images/wardrobe-02.webp",
+        "images/closet-01.webp"
+      ]
+    },
+    {
+      "id": "living",
+      "title": "Гостиные и мебель",
+      "images": [
+        "images/living-01.webp",
+        "images/living-02.webp"
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Системы хранения",
+      "images": [
+        "images/closet-01.webp",
+        "images/closet-02.webp"
+      ]
+    }
+  ],
+  "delivery": {
+    "stairsPerFloorPerSection": 500,
+    "currency": "RUB"
+  },
+  "contacts": {
+    "phone": "8-909-09-09-09",
+    "email": "Zlata2015@gmail.com",
+    "address": "194295, Санкт-Петербург, проспект Художников, дом 10"
+  }
+}
