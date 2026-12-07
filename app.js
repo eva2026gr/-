@@ -13,8 +13,8 @@ function renderCategories(){
 function openGallery(id,button){
  const cat=catalogData.categories.find(x=>x.id===id);if(!cat)return;
  document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded',String(x===button)));
- $('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=cat.images.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
- activeGallery=cat.images;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+ const galleryImages=cat.images.filter(im=>im.src!==cat.cover);$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
+ activeGallery=galleryImages;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
  $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(img=>img.addEventListener('click',()=>showLightbox(+img.dataset.lightbox)));
 }
 function renderMaterials(){
