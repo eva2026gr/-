@@ -65,3 +65,12 @@ footer{background:#2c211a}
  .closing-content{align-items:flex-start;flex-direction:column}
  .closing-content h2 br{display:none}
 }
+
+.prepay-offer{display:flex;align-items:center;gap:16px;padding:20px max(22px,calc((100% - 1160px)/2));background:linear-gradient(105deg,#2c3d32,#485b49);color:#fff;overflow:hidden;position:relative}
+.prepay-offer:after{content:"";position:absolute;inset:-80% auto -80% -25%;width:18%;background:linear-gradient(90deg,transparent,#ffffff20,transparent);transform:rotate(22deg);animation:offerShine 5s ease-in-out infinite}
+.offer-spark{font-size:30px;color:#e5c39c;animation:sparkPulse 2.4s ease-in-out infinite}
+.prepay-offer b{display:block;font:22px 'Playfair Display'}.prepay-offer small{display:block;color:#e5dfd3;font-size:11px;margin-top:3px}.offer-tag{margin-left:auto;font-size:9px;letter-spacing:1.6px;color:#e5c39c}
+.scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.hero-photo{animation:heroDrift 18s ease-in-out infinite alternate}
+@keyframes offerShine{0%,55%{left:-25%}100%{left:125%}}@keyframes sparkPulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.16);opacity:1}}@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.055)}}
+@media(prefers-reduced-motion:reduce){.prepay-offer:after,.offer-spark,.hero-photo{animation:none}.scroll-reveal{opacity:1;transform:none;transition:none}}
