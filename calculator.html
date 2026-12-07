@@ -106,7 +106,7 @@ function loadDresserFromRequest(){
  const frontArea=w*h;
  const runnerRate=d.runner==='Скрытого монтажа'?2800:d.runner==='С доводчиком'?1900:1360;
  const deliveryRate=d.lift==='Без лифта'?500:d.lift==='Лифт'?200:0;
- summaryText.innerHTML='<p><b>'+d.width+' × '+d.height+' × '+d.depth+' мм</b> · '+qty+' шт. · '+d.body+' / '+(d.bodyColor||'цвет не выбран')+' · фасады: '+d.front+'</p><p>Ящики: '+d.drawers+' · направляющие: '+d.runner+' · полки: '+d.shelves+' · ручки: '+d.handles+' · подъём: '+d.lift+', этаж '+d.floor+'</p>';
+ summaryText.innerHTML='<p><b>'+d.width+' × '+d.height+' × '+d.depth+' мм</b> · '+qty+' шт. · '+d.body+' / '+(d.bodyColor||'цвет не выбран')+' · фасады: '+d.front+'</p><p>Ящики: '+d.drawers+' · направляющие: '+d.runner+' · полки: '+d.shelves+' · ручки: '+d.handles+' · доставка: '+(d.deliveryPlace||'не указано')+' · подъём: '+d.lift+', этаж '+d.floor+'</p>';
  body.innerHTML='';
  addRow('Корпус комода, расчётная площадь · '+d.body,'Материал',+(bodyArea*qty).toFixed(2),+(8000*materialFactor).toFixed(2));
  addRow('Фасады · '+d.front,'Материал',+(frontArea*qty).toFixed(2),+(12000*materialFactor*frontFactor).toFixed(2));
