@@ -60,10 +60,10 @@
 <details class="form-accordion"><summary><span>＋</span> Доставка, подъём и монтаж</summary><div class="formgrid accordion-content">
 <div class="field full"><span class="field-label">Куда доставить?</span><div class="checks"><label><input type="radio" name="deliveryPlace" value="До двери" checked> До двери</label><label><input type="radio" name="deliveryPlace" value="До квартиры"> До квартиры</label></div></div>
 <div class="field"><label for="lift">Подъём</label><select id="lift"><option value="Лифт">На лифте</option><option value="Без лифта">По лестнице, без лифта</option><option value="Не требуется">Подъём не требуется</option></select></div>
-<div class="field"><label for="floor">Этаж (для подъёма без лифта)</label><input id="floor" type="number" min="0" value="1"></div>
+<div class="field"><label for="floor">Этаж (для расчёта подъёма)</label><input id="floor" type="number" min="0" value="1"></div>
 <div class="field"><label for="deliverySections">Количество секций для подъёма</label><input id="deliverySections" type="number" min="1" value="1"></div>
 <div class="field"><label for="install">Сборка / монтаж</label><select id="install"><option>Нужны</option><option>Не нужны</option><option>Пока не знаю</option></select></div>
-<div class="field full delivery-cost"><span>Предварительная стоимость подъёма без лифта</span><strong id="deliveryCost">500 ₽</strong><small>500 ₽ за этаж за одну секцию. Для лифта стоимость уточняется отдельно.</small></div>
+<div class="field full delivery-cost"><span>Предварительная стоимость подъёма</span><strong id="deliveryCost">500 ₽</strong><small>Без лифта — 500 ₽, на лифте — 200 ₽ за этаж за одну секцию.</small></div>
 <div class="field full"><label for="address">Город / район / адрес объекта</label><input id="address" placeholder="Санкт-Петербург, район или адрес"></div>
 </div></details>
 <details class="form-accordion"><summary><span>＋</span> Бюджет и комментарии</summary><div class="formgrid accordion-content">
