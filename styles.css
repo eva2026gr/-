@@ -74,3 +74,26 @@ footer{background:#2c211a}
 .hero-photo{animation:heroDrift 18s ease-in-out infinite alternate}
 @keyframes offerShine{0%,55%{left:-25%}100%{left:125%}}@keyframes sparkPulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.16);opacity:1}}@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.055)}}
 @media(prefers-reduced-motion:reduce){.prepay-offer:after,.offer-spark,.hero-photo{animation:none}.scroll-reveal{opacity:1;transform:none;transition:none}}
+
+
+/* ZLATAHAUS — signature logo motion and gallery transitions */
+.brand{perspective:700px}
+.brand-mark{transform-origin:50% 50%;animation:brandMarkIn 1.15s cubic-bezier(.2,.8,.2,1) both}
+.brand-mark path{stroke-dasharray:180;stroke-dashoffset:180;animation:brandDraw 1.65s ease-out .15s forwards}
+.brand-word{animation:brandWordIn .85s ease-out .35s both}
+.brand:hover .brand-mark{animation:brandMarkHover .8s ease-in-out}
+.brand:hover .brand-word{letter-spacing:4.7px;transition:letter-spacing .35s ease}
+@keyframes brandDraw{to{stroke-dashoffset:0}}
+@keyframes brandMarkIn{from{opacity:0;transform:translateY(7px) rotate(-8deg) scale(.88)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes brandWordIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes brandMarkHover{0%,100%{transform:rotate(0) scale(1)}45%{transform:rotate(-5deg) scale(1.07)}}
+.gallery-panel{animation:galleryPanelIn .55s cubic-bezier(.2,.75,.25,1) both;transform-origin:top center}
+.gallery-item{overflow:hidden;animation:galleryPhotoIn .65s cubic-bezier(.2,.75,.25,1) both}
+.gallery-item:nth-child(2){animation-delay:.06s}.gallery-item:nth-child(3){animation-delay:.12s}.gallery-item:nth-child(4){animation-delay:.18s}.gallery-item:nth-child(5){animation-delay:.24s}.gallery-item:nth-child(6){animation-delay:.30s}
+.gallery-item img{transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .5s ease;will-change:transform}
+.gallery-item:hover img{transform:scale(1.045);filter:saturate(1.06)}
+.gallery-item figcaption{transition:color .3s ease,transform .3s ease}
+.gallery-item:hover figcaption{color:var(--terra);transform:translateX(3px)}
+@keyframes galleryPanelIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes galleryPhotoIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark path,.brand-word,.gallery-panel,.gallery-item{animation:none!important}.gallery-item img,.gallery-item figcaption{transition:none!important}}
