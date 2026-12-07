@@ -85,12 +85,38 @@ function calculate(){
 document.getElementById('add').addEventListener('click',()=>addRow('Новая позиция','Материал',1,0));
 document.getElementById('margin').addEventListener('input',calculate);document.getElementById('discount').addEventListener('input',calculate);document.getElementById('fullPrepay').addEventListener('change',()=>{document.getElementById('discount').disabled=document.getElementById('fullPrepay').checked;calculate()});
 document.getElementById('print').addEventListener('click',()=>window.print());
-document.getElementById('reset').addEventListener('click',()=>{body.innerHTML='';starter.forEach(r=>addRow(...r));document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
+document.getElementById('reset').addEventListener('click',()=>{body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
 document.getElementById('csv').addEventListener('click',()=>{
  const data=[['Наименование','Категория','Количество','Цена за единицу','Сумма'],...rows().map(tr=>[tr.querySelector('.name').value,tr.querySelector('.cat').value,tr.querySelector('.qty').value,tr.querySelector('.price').value,(+tr.querySelector('.qty').value||0)*(+tr.querySelector('.price').value||0)])];
  const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='zlatahaus-smeta.csv';a.click();URL.revokeObjectURL(a.href);
 });
 starter.forEach(r=>addRow(...r));
+function loadDresserFromRequest(){
+ let d;try{d=JSON.parse(localStorage.getItem('zlatahausDresserEstimate')||'null')}catch(e){d=null}
+ if(!d||d.kind!=='Тумба / комод')return;
+ document.getElementById('kind').value='Тумба / комод';
+ document.getElementById('client').value=d.address||'Тумба / комод ZLATAHAUS';
+ const summary=document.getElementById('dresserSummary');summary.hidden=false;
+ const summaryText=document.getElementById('dresserSummaryText');
+ const materialFactor=d.body.includes('Массив')?2.2:d.body.includes('Фанера')?1.35:d.body.includes('МДФ')?1.25:1;
+ const frontFactor=(d.front.includes('эмаль')?1.45:d.front.includes('массив')?1.8:d.front.includes('Шпон')?1.5:1);
+ const w=d.width/1000,h=d.height/1000,dep=d.depth/1000,qty=Math.max(1,d.qty||1);
+ const bodyArea=2*(w*dep+h*dep+w*h);
+ const frontArea=w*h;
+ const runnerRate=d.runner==='Скрытого монтажа'?2800:d.runner==='С доводчиком'?1900:1360;
+ const deliveryRate=d.lift==='Без лифта'?500:d.lift==='Лифт'?200:0;
+ summaryText.innerHTML='<p><b>'+d.width+' × '+d.height+' × '+d.depth+' мм</b> · '+qty+' шт. · '+d.body+' / '+(d.bodyColor||'цвет не выбран')+' · фасады: '+d.front+'</p><p>Ящики: '+d.drawers+' · направляющие: '+d.runner+' · полки: '+d.shelves+' · ручки: '+d.handles+' · подъём: '+d.lift+', этаж '+d.floor+'</p>';
+ body.innerHTML='';
+ addRow('Корпус комода, расчётная площадь · '+d.body,'Материал',+(bodyArea*qty).toFixed(2),+(8000*materialFactor).toFixed(2));
+ addRow('Фасады · '+d.front,'Материал',+(frontArea*qty).toFixed(2),+(12000*materialFactor*frontFactor).toFixed(2));
+ addRow('Ящики комода','Материал',d.drawers*qty,3500);
+ addRow('Направляющие · '+d.runner,'Фурнитура',d.drawers*qty,runnerRate);
+ addRow('Дополнительные полки','Материал',d.shelves*qty,900);
+ addRow('Ручки','Фурнитура',d.handles*qty,450);
+ addRow('Подъём: '+d.lift+' · '+d.floor+' этаж · '+d.deliverySections+' секций','Услуга',d.floor*d.deliverySections*qty,deliveryRate);
+ if(d.install==='Нужны')addRow('Сборка и монтаж','Услуга',qty,12000);
+ document.getElementById('margin').value=35;calculate();
+}
 </script>
 </body></html>
