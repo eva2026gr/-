@@ -123,7 +123,7 @@ function loadFurnitureFromRequest(){
  document.getElementById('kind').value=kind;
  document.getElementById('client').value=d.address||kind+' ZLATAHAUS';
  const area=Math.max(0,2*(w*dep+h*dep+w*h)),frontArea=Math.max(0,w*h);
- const extras=d.extras||{},drawers=Math.max(0,+d.drawers||+extras.drawers||0),shelves=Math.max(0,+d.shelves||+extras.shelves||0),handles=Math.max(0,+d.handles||0);
+ const extras=d.extras||{},isDresser=kind==='Тумба / комод',drawers=Math.max(0,isDresser?(+d.drawers||+extras.drawers||0):(+extras.drawers||0)),shelves=Math.max(0,isDresser?(+d.shelves||+extras.shelves||0):(+extras.shelves||0)),handles=Math.max(0,isDresser?(+d.handles||0):(+extras.handles||0));
  const material=String(d.body||'ЛДСП'),front=String(d.front||'ЛДСП');
  const materialFactor=material.includes('Массив')?2.2:material.includes('Фанера')?1.35:material.includes('МДФ')?1.25:1;
  const frontRate=front.includes('эмаль')?14500:front.includes('МДФ')?9500:front.includes('массив')?18000:front.includes('Шпон')?12500:6500;
