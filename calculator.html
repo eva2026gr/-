@@ -31,10 +31,32 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <h2>Параметры проекта</h2>
 <div class="row">
 <div class="field"><label for="client">Клиент / объект</label><input id="client" placeholder="Например, Кухня — квартира"></div>
-<div class="field"><label for="kind">Тип мебели</label><select id="kind"><option>Кухня</option><option>Шкаф</option><option>Гардеробная</option><option>Другая мебель</option></select></div>
+<div class="field"><label for="kind">Тип мебели</label><select id="kind"><option>Кухня</option><option>Кухонный модуль</option><option>Шкаф</option><option>Гардеробная</option><option>Тумба / комод</option><option>Гостиная / ТВ-модуль</option><option>Другая мебель</option></select></div>
 <div class="field"><label for="margin">Наценка, %</label><input id="margin" type="number" min="0" step="1" value="35"></div>
 <div class="field"><label for="discount">Дополнительная скидка, %</label><input id="discount" type="number" min="0" max="100" step="1" value="0"><label class="prepay-check"><input id="fullPrepay" type="checkbox"> Полная оплата 100% — применить скидку 10%</label></div>
 </div></div>
+<div class="panel" id="priceLibrary">
+<h2>Библиотека цен ZLATAHAUS</h2>
+<p class="note">Стартовый внутренний прайс для предварительной оценки в рублях. Это расчётные ориентиры, не котировки поставщиков. Все цены и количества можно менять в строках сметы.</p>
+<div class="table-wrap"><table><thead><tr><th>Позиция</th><th>Ед.</th><th>Стартовая цена</th><th class="no-print">Добавить</th></tr></thead><tbody>
+<tr><td>ЛДСП 16 мм (раскройный эквивалент)</td><td>м²</td><td>8 000 ₽</td><td><button class="secondary no-print" data-price="board">＋</button></td></tr>
+<tr><td>Фасад ЛДСП</td><td>м²</td><td>6 500 ₽</td><td><button class="secondary no-print" data-price="front">＋</button></td></tr>
+<tr><td>Фасад МДФ плёнка</td><td>м²</td><td>9 500 ₽</td><td><button class="secondary no-print" data-price="frontMdf">＋</button></td></tr>
+<tr><td>Фасад МДФ эмаль</td><td>м²</td><td>14 500 ₽</td><td><button class="secondary no-print" data-price="frontEnamel">＋</button></td></tr>
+<tr><td>Полка ЛДСП с кромкой</td><td>шт.</td><td>900 ₽</td><td><button class="secondary no-print" data-price="shelf">＋</button></td></tr>
+<tr><td>Ящик (короб, без направляющих)</td><td>шт.</td><td>2 200 ₽</td><td><button class="secondary no-print" data-price="drawer">＋</button></td></tr>
+<tr><td>Направляющие стандартные</td><td>компл.</td><td>1 360 ₽</td><td><button class="secondary no-print" data-price="runner">＋</button></td></tr>
+<tr><td>Направляющие с доводчиком</td><td>компл.</td><td>1 900 ₽</td><td><button class="secondary no-print" data-price="runnerSoft">＋</button></td></tr>
+<tr><td>Направляющие скрытого монтажа</td><td>компл.</td><td>2 800 ₽</td><td><button class="secondary no-print" data-price="runnerHidden">＋</button></td></tr>
+<tr><td>Петля с доводчиком</td><td>шт.</td><td>291 ₽</td><td><button class="secondary no-print" data-price="hinge">＋</button></td></tr>
+<tr><td>Ручка мебельная</td><td>шт.</td><td>450 ₽</td><td><button class="secondary no-print" data-price="handle">＋</button></td></tr>
+<tr><td>Штанга для шкафа</td><td>пог. м</td><td>1 200 ₽</td><td><button class="secondary no-print" data-price="rod">＋</button></td></tr>
+<tr><td>Выдвижная корзина</td><td>шт.</td><td>4 500 ₽</td><td><button class="secondary no-print" data-price="basket">＋</button></td></tr>
+<tr><td>Столешница кухонная</td><td>пог. м</td><td>6 500 ₽</td><td><button class="secondary no-print" data-price="worktop">＋</button></td></tr>
+<tr><td>Цоколь / планка кухни</td><td>пог. м</td><td>850 ₽</td><td><button class="secondary no-print" data-price="plinth">＋</button></td></tr>
+<tr><td>Опора / ножка регулируемая</td><td>шт.</td><td>250 ₽</td><td><button class="secondary no-print" data-price="leg">＋</button></td></tr>
+<tr><td>Подсветка LED с блоком</td><td>компл.</td><td>3 500 ₽</td><td><button class="secondary no-print" data-price="led">＋</button></td></tr>
+</tbody></table></div></div>
 <div class="panel">
 <div class="row" style="justify-content:space-between"><h2>Позиции сметы</h2><button class="no-print" id="add">＋ Добавить позицию</button></div>
 <div class="table-wrap"><table><thead><tr><th>Наименование</th><th>Категория</th><th>Кол-во</th><th>Цена за ед., ₽</th><th>Сумма, ₽</th><th class="no-print"></th></tr></thead><tbody id="items"></tbody></table></div>
@@ -91,32 +113,48 @@ document.getElementById('csv').addEventListener('click',()=>{
  const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='zlatahaus-smeta.csv';a.click();URL.revokeObjectURL(a.href);
 });
-starter.forEach(r=>addRow(...r));
-function loadDresserFromRequest(){
- let d;try{d=JSON.parse(localStorage.getItem('zlatahausDresserEstimate')||'null')}catch(e){d=null}
- if(!d||d.kind!=='Тумба / комод')return;
- document.getElementById('kind').value='Тумба / комод';
- document.getElementById('client').value=d.address||'Тумба / комод ZLATAHAUS';
- const summary=document.getElementById('dresserSummary');summary.hidden=false;
- const summaryText=document.getElementById('dresserSummaryText');
- const materialFactor=d.body.includes('Массив')?2.2:d.body.includes('Фанера')?1.35:d.body.includes('МДФ')?1.25:1;
- const frontFactor=(d.front.includes('эмаль')?1.45:d.front.includes('массив')?1.8:d.front.includes('Шпон')?1.5:1);
- const w=d.width/1000,h=d.height/1000,dep=d.depth/1000,qty=Math.max(1,d.qty||1);
- const bodyArea=2*(w*dep+h*dep+w*h);
- const frontArea=w*h;
+if(!loadDresserFromRequest())starter.forEach(r=>addRow(...r));
+function loadDresserFromRequest(){return loadFurnitureFromRequest()}
+function loadFurnitureFromRequest(){
+ let d;try{d=JSON.parse(localStorage.getItem('zlatahausFurnitureEstimate')||localStorage.getItem('zlatahausDresserEstimate')||'null')}catch(e){d=null}
+ if(!d)return false;
+ const kind=d.kind||'Тумба / комод',qty=Math.max(1,+d.qty||1),w=(+d.width||0)/1000,h=(+d.height||0)/1000,dep=(+d.depth||0)/1000;
+ if(!w||!h||!dep)return false;
+ document.getElementById('kind').value=kind;
+ document.getElementById('client').value=d.address||kind+' ZLATAHAUS';
+ const area=Math.max(0,2*(w*dep+h*dep+w*h)),frontArea=Math.max(0,w*h);
+ const extras=d.extras||{},drawers=Math.max(0,+d.drawers||+extras.drawers||0),shelves=Math.max(0,+d.shelves||+extras.shelves||0),handles=Math.max(0,+d.handles||0);
+ const material=String(d.body||'ЛДСП'),front=String(d.front||'ЛДСП');
+ const materialFactor=material.includes('Массив')?2.2:material.includes('Фанера')?1.35:material.includes('МДФ')?1.25:1;
+ const frontRate=front.includes('эмаль')?14500:front.includes('МДФ')?9500:front.includes('массив')?18000:front.includes('Шпон')?12500:6500;
  const runnerRate=d.runner==='Скрытого монтажа'?2800:d.runner==='С доводчиком'?1900:1360;
- const deliveryRate=d.lift==='Без лифта'?500:d.lift==='Лифт'?200:0;
- summaryText.innerHTML='<p><b>'+d.width+' × '+d.height+' × '+d.depth+' мм</b> · '+qty+' шт. · '+d.body+' / '+(d.bodyColor||'цвет не выбран')+' · фасады: '+d.front+'</p><p>Ящики: '+d.drawers+' · направляющие: '+d.runner+' · полки: '+d.shelves+' · ручки: '+d.handles+' · доставка: '+(d.deliveryPlace||'не указано')+' · подъём: '+d.lift+', этаж '+d.floor+'</p>';
+ const moduleFactor=(kind.includes('Кух')?1.12:kind.includes('Шкаф')||kind.includes('Гардероб')?1.08:1);
  body.innerHTML='';
- addRow('Корпус комода, расчётная площадь · '+d.body,'Материал',+(bodyArea*qty).toFixed(2),+(8000*materialFactor).toFixed(2));
- addRow('Фасады · '+d.front,'Материал',+(frontArea*qty).toFixed(2),+(12000*materialFactor*frontFactor).toFixed(2));
- addRow('Ящики комода','Материал',d.drawers*qty,3500);
- addRow('Направляющие · '+d.runner,'Фурнитура',d.drawers*qty,runnerRate);
- addRow('Дополнительные полки','Материал',d.shelves*qty,900);
- addRow('Ручки','Фурнитура',d.handles*qty,450);
- addRow('Подъём: '+d.lift+' · '+d.floor+' этаж · '+d.deliverySections+' секций','Услуга',d.floor*d.deliverySections*qty,deliveryRate);
- if(d.install==='Нужны')addRow('Сборка и монтаж','Услуга',qty,12000);
- document.getElementById('margin').value=35;calculate();
+ const add=(name,cat,q,p)=>{if(q>0)addRow(name,cat,+q.toFixed(2),p)};
+ add('Корпус / каркас · '+material+' · '+(d.bodyColor||'цвет уточняется'),'Материал',area*qty,8000*materialFactor*moduleFactor);
+ add('Фасады · '+front,'Материал',frontArea*qty,frontRate*moduleFactor);
+ if(drawers){add('Короба выдвижных ящиков', 'Материал',drawers*qty,2200);add('Направляющие · '+(d.runner||'Стандартные'),'Фурнитура',drawers*qty,runnerRate)}
+ if(shelves)add('Полки с кромкой','Материал',shelves*qty,900);
+ if(handles)add('Ручки мебельные','Фурнитура',handles*qty,450);
+ const hinges=+extras.hinges||0;if(hinges)add('Петли с доводчиком','Фурнитура',hinges*qty,291);
+ const rods=+extras.rods||0;if(rods)add('Штанги для шкафа','Фурнитура',rods*qty,1200);
+ const baskets=+extras.baskets||0;if(baskets)add('Выдвижные корзины','Фурнитура',baskets*qty,4500);
+ const lighting=+extras.lighting||0;if(lighting)add('LED-подсветка','Фурнитура',lighting*qty,3500);
+ const worktop=+extras.worktop||0;if(worktop||kind.includes('Кух'))add('Столешница кухонная','Материал',worktop||w,6500);
+ if(kind.includes('Кух')){add('Цоколь / планка кухни','Материал',Math.max(1,w)*qty,850);add('Опоры регулируемые','Фурнитура',Math.max(4,Math.ceil(w*3))*qty,250)}
+ const liftRate=d.lift==='Без лифта'?500:(d.lift==='Лифт'?200:0),liftCost=(+d.floor||0)*Math.max(1,+d.deliverySections||1)*liftRate;
+ if(liftCost)add('Подъём: '+d.lift+' · '+d.floor+' этаж · '+d.deliverySections+' секций','Услуга',1,liftCost);
+ if(d.install==='Нужны')add('Сборка и монтаж','Работа',qty,12000);
+ const summary=document.getElementById('dresserSummary');summary.hidden=false;
+ document.getElementById('dresserSummaryText').innerHTML='<p><b>'+kind+'</b> · '+d.width+' × '+d.height+' × '+d.depth+' мм · '+qty+' шт. · '+material+' / '+(d.bodyColor||'цвет не выбран')+' · фасады: '+front+'</p><p>Ящики: '+drawers+' · полки: '+shelves+' · ручки: '+handles+' · доставка: '+(d.deliveryPlace||'не указано')+' · подъём: '+(d.lift||'не указан')+', этаж '+(+d.floor||0)+'</p><p class="note">Тариф подъёма: 500 ₽/этаж/секция без лифта, 200 ₽ с лифтом. Материальные ставки — стартовый прайс, замените их на фактические.</p>';
+ document.getElementById('margin').value=35;calculate();return true;
 }
+const priceBook={
+ board:['ЛДСП 16 мм (расчётный эквивалент)','Материал',1,8000],front:['Фасад ЛДСП','Материал',1,6500],frontMdf:['Фасад МДФ плёнка','Материал',1,9500],frontEnamel:['Фасад МДФ эмаль','Материал',1,14500],
+ shelf:['Полка ЛДСП с кромкой','Материал',1,900],drawer:['Короб ящика без направляющих','Материал',1,2200],runner:['Направляющие стандартные','Фурнитура',1,1360],runnerSoft:['Направляющие с доводчиком','Фурнитура',1,1900],runnerHidden:['Направляющие скрытого монтажа','Фурнитура',1,2800],
+ hinge:['Петля с доводчиком','Фурнитура',1,291],handle:['Ручка мебельная','Фурнитура',1,450],rod:['Штанга для шкафа','Фурнитура',1,1200],basket:['Выдвижная корзина','Фурнитура',1,4500],worktop:['Столешница кухонная','Материал',1,6500],plinth:['Цоколь / планка кухни','Материал',1,850],leg:['Опора регулируемая','Фурнитура',1,250],led:['LED-подсветка с блоком','Фурнитура',1,3500]
+};
+document.querySelectorAll('[data-price]').forEach(btn=>btn.addEventListener('click',()=>{const p=priceBook[btn.dataset.price];if(p)addRow(...p)}));
+
 </script>
 </body></html>
