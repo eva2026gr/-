@@ -75,3 +75,11 @@ function submitForm(e){
  window.location.href='mailto:Zlata2015@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 document.addEventListener('DOMContentLoaded',init);
+
+function initScrollMotion(){
+ const targets=document.querySelectorAll('.trust-strip,.projects-section .section-head,.category-card,.manifesto-grid,.services,.process-grid,.estimate-grid,.estimate-breakdown,.closing-content,.contact-grid');
+ if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach((el,i)=>{el.classList.add('scroll-reveal');if(el.classList.contains('category-card'))el.style.transitionDelay=(i%4)*90+'ms';observer.observe(el);});
+}
+document.addEventListener('DOMContentLoaded',initScrollMotion);
