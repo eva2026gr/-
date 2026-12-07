@@ -1,1 +1,96 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Калькулятор сметы — ZLATAHAUS</title><link rel="stylesheet" href="styles.css"></head><body><header class="top"><a class="logo" href="index.html"><b>ZLATAHAUS</b><small>МЕБЕЛЬ НА ЗАКАЗ</small></a><a class="pill" href="index.html#request">Оставить заявку →</a></header><main class="request"><div><small>РАСЧЁТ СТОИМОСТИ</small><h2>Калькулятор мебельной сметы</h2><p>Добавьте материалы и работы, укажите количество и цену. Сумма пересчитывается автоматически.</p></div><form id="calc"><h3>Позиции сметы</h3><div id="rows"></div><button type="button" class="pill" id="add">＋ Добавить позицию</button><label>Наценка, %<input id="margin" type="number" value="35" min="0"></label><h3>Итого: <strong id="total">0 ₽</strong></h3><button type="button" class="pill" onclick="window.print()">Печать / PDF</button><p class="hint">Демонстрационный расчёт. Уточняйте цены по актуальным предложениям поставщиков. Данные не отправляются на сервер.</p></form></main><script>const rows=document.getElementById('rows');function addRow(n='Новая позиция',q=1,p=0){const d=document.createElement('div');d.className='calc-row';d.innerHTML='<label>Позиция<input value="'+n+'"></label><label>Кол-во<input type="number" min="0" value="'+q+'"></label><label>Цена, ₽<input type="number" min="0" value="'+p+'"></label><button type="button">×</button>';d.querySelectorAll('input').forEach(x=>x.addEventListener('input',sum));d.querySelector('button').onclick=()=>{d.remove();sum()};rows.append(d);sum()}function sum(){let v=0;rows.querySelectorAll('.calc-row').forEach(r=>{const a=r.querySelectorAll('input');v+=(+a[1].value||0)*(+a[2].value||0)});v*=1+(+document.getElementById('margin').value||0)/100;document.getElementById('total').textContent=new Intl.NumberFormat('ru-RU').format(v)+' ₽'}document.getElementById('add').onclick=()=>addRow();document.getElementById('margin').oninput=sum;[['ЛДСП 16 мм, лист',4,4200],['Петля с доводчиком',12,291],['Распил и кромление',1,3500],['Сборка и монтаж',1,12000]].forEach(x=>addRow(...x));</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263a31">
+<title>Калькулятор мебельной сметы — ZLATAHAUS</title>
+<style>
+:root{--ink:#263a31;--muted:#69756d;--paper:#f6f5ef;--card:#fff;--line:#dfe4dc;--accent:#b77c50;--soft:#edf1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px}header .wrap,main{max-width:1120px;margin:auto}header p{color:#d9e2d9;margin:8px 0 0}
+h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:-.03em}h2{font-size:21px;margin:0 0 14px}
+main{padding:26px 18px 56px}.intro{margin:0 0 20px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #263a3109}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{flex:1 1 180px}label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+button.secondary{background:var(--soft);color:var(--ink)}button.remove{background:#f8e9e4;color:#8b3c2b;padding:8px 11px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700}td input{min-width:80px;padding:8px}td:first-child{min-width:210px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.total{background:var(--soft);border-radius:12px;padding:14px}.total span{display:block;color:var(--muted);font-size:13px}.total strong{font-size:22px}
+.note{font-size:13px;color:var(--muted)}.warning{border-left:4px solid var(--accent);padding:10px 14px;background:#fbf4ed;border-radius:0 9px 9px 0;color:#694b36}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+@media print{body{background:#fff}header{background:#fff;color:#000;padding:10px 0}header p,.actions,.no-print{display:none!important}.panel{box-shadow:none;break-inside:avoid;border:1px solid #ccc}main{padding:0}.table-wrap{overflow:visible}table{min-width:0}td input{border:0;padding:0}button{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>ZLATAHAUS</h1><p>Калькулятор мебельной сметы</p></div></header>
+<main>
+<p class="intro">Соберите предварительную смету на мебель по индивидуальным размерам. Изменяйте позиции, количество и цены — итог пересчитывается автоматически.</p>
+<div class="panel">
+<h2>Параметры проекта</h2>
+<div class="row">
+<div class="field"><label for="client">Клиент / объект</label><input id="client" placeholder="Например, Кухня — квартира"></div>
+<div class="field"><label for="kind">Тип мебели</label><select id="kind"><option>Кухня</option><option>Шкаф</option><option>Гардеробная</option><option>Другая мебель</option></select></div>
+<div class="field"><label for="margin">Наценка, %</label><input id="margin" type="number" min="0" step="1" value="35"></div>
+<div class="field"><label for="discount">Скидка, %</label><input id="discount" type="number" min="0" max="100" step="1" value="0"></div>
+</div></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h2>Позиции сметы</h2><button class="no-print" id="add">＋ Добавить позицию</button></div>
+<div class="table-wrap"><table><thead><tr><th>Наименование</th><th>Категория</th><th>Кол-во</th><th>Цена за ед., ₽</th><th>Сумма, ₽</th><th class="no-print"></th></tr></thead><tbody id="items"></tbody></table></div>
+<p class="note">Цены в стартовых строках — демонстрационные ориентиры, а не коммерческое предложение. Перед расчётом замените их на актуальные цены ваших поставщиков и подрядчиков.</p>
+</div>
+<div class="panel">
+<h2>Итог расчёта</h2>
+<div class="totals">
+<div class="total"><span>Материалы и работы</span><strong id="base">0 ₽</strong></div>
+<div class="total"><span>Наценка</span><strong id="markup">0 ₽</strong></div>
+<div class="total"><span>Скидка</span><strong id="discountSum">0 ₽</strong></div>
+<div class="total"><span>Итого для клиента</span><strong id="grand">0 ₽</strong></div>
+</div>
+<div class="actions no-print"><button id="print">Печать / сохранить PDF</button><button class="secondary" id="csv">Скачать CSV</button><button class="secondary" id="reset">Сбросить пример</button></div>
+</div>
+<div class="panel"><h2>Важно</h2><p class="warning">Это предварительный калькулятор. Он не выполняет карту раскроя, проверку совместимости фурнитуры, деталировку по чертежам или автоматический расчёт отходов. Точная стоимость определяется после замера, проекта и подтверждения спецификации.</p><p class="note">Калькулятор работает прямо в браузере: введённые данные не отправляются на сервер и не сохраняются в базе. Файл размещён в публичном репозитории — его код и встроенные демонстрационные значения доступны посетителям сайта. Не вносите сюда конфиденциальные закупочные цены.</p></div>
+<div class="footer">ZLATAHAUS · Санкт-Петербург · 8-909-09-09-09 · Zlata2015@gmail.com</div>
+</main>
+<script>
+const starter=[
+['ЛДСП 16 мм, лист','Материал',4,4200],
+['Кромка ПВХ 0,4 мм, пог. м','Материал',35,39],
+['Кромка ПВХ 2 мм, пог. м','Материал',12,57],
+['Петля с доводчиком, шт.','Фурнитура',12,291],
+['Направляющие, комплект','Фурнитура',3,1360],
+['Распил ЛДСП, пог. м','Работа',28,37],
+['Присадка под петлю, отверстие','Работа',12,43],
+['Сборка и монтаж','Услуга',1,12000]
+];
+const body=document.getElementById('items');
+const rub=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0);
+function addRow(name='',cat='Материал',qty=1,price=0){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input aria-label="Наименование" class="name"></td><td><select aria-label="Категория" class="cat"><option>Материал</option><option>Фурнитура</option><option>Работа</option><option>Услуга</option><option>Другое</option></select></td><td><input aria-label="Количество" class="qty" type="number" min="0" step="0.01"></td><td><input aria-label="Цена" class="price" type="number" min="0" step="0.01"></td><td class="sum">0 ₽</td><td class="no-print"><button class="remove" aria-label="Удалить">×</button></td>';
+ tr.querySelector('.name').value=name;tr.querySelector('.cat').value=cat;tr.querySelector('.qty').value=qty;tr.querySelector('.price').value=price;
+ tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));
+ tr.querySelector('.remove').addEventListener('click',()=>{tr.remove();calculate()});
+ body.appendChild(tr);calculate();
+}
+function rows(){return [...body.querySelectorAll('tr')]}
+function calculate(){
+ let base=0;rows().forEach(tr=>{const q=+tr.querySelector('.qty').value||0,p=+tr.querySelector('.price').value||0,s=q*p;base+=s;tr.querySelector('.sum').textContent=rub(s)});
+ const m=Math.max(0,+document.getElementById('margin').value||0)/100;
+ const d=Math.min(100,Math.max(0,+document.getElementById('discount').value||0))/100;
+ const markup=base*m, before=base+markup, disc=before*d, grand=before-disc;
+ document.getElementById('base').textContent=rub(base);document.getElementById('markup').textContent=rub(markup);document.getElementById('discountSum').textContent='−'+rub(disc);document.getElementById('grand').textContent=rub(grand);
+}
+document.getElementById('add').addEventListener('click',()=>addRow('Новая позиция','Материал',1,0));
+document.getElementById('margin').addEventListener('input',calculate);document.getElementById('discount').addEventListener('input',calculate);
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('reset').addEventListener('click',()=>{body.innerHTML='';starter.forEach(r=>addRow(...r));document.getElementById('margin').value=35;document.getElementById('discount').value=0;calculate()});
+document.getElementById('csv').addEventListener('click',()=>{
+ const data=[['Наименование','Категория','Количество','Цена за единицу','Сумма'],...rows().map(tr=>[tr.querySelector('.name').value,tr.querySelector('.cat').value,tr.querySelector('.qty').value,tr.querySelector('.price').value,(+tr.querySelector('.qty').value||0)*(+tr.querySelector('.price').value||0)])];
+ const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='zlatahaus-smeta.csv';a.click();URL.revokeObjectURL(a.href);
+});
+starter.forEach(r=>addRow(...r));
+</script>
+</body></html>

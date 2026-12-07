@@ -1,5 +1,76 @@
-const catalog={kitchen:{title:"Кухни на заказ",images:["images/kitchen-01.webp","images/kitchen-02.webp","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"]},wardrobe:{title:"Шкафы и гардеробные",images:["images/wardrobe-01.webp","images/wardrobe-02.webp","images/closet-01.webp"]},living:{title:"Гостиные и мебель",images:["images/living-01.webp","images/living-02.webp","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"]},storage:{title:"Системы хранения",images:["images/closet-01.webp","images/closet-02.webp","images/wardrobe-02.webp"]}};
-document.querySelectorAll(".tile").forEach(card=>card.addEventListener("click",()=>{const item=catalog[card.dataset.category];document.getElementById("galleryTitle").textContent=item.title;const grid=document.getElementById("galleryGrid");grid.innerHTML="";item.images.forEach((src,i)=>{const img=document.createElement("img");img.src=src;img.alt=item.title+" — вариант "+(i+1);img.loading="lazy";img.onerror=()=>{img.src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"};grid.append(img)});document.getElementById("gallery").hidden=false;document.getElementById("gallery").scrollIntoView({behavior:"smooth"})}));
-document.getElementById("closeGallery").addEventListener("click",()=>document.getElementById("gallery").hidden=true);
-document.querySelector(".menu")?.addEventListener("click",()=>document.querySelector(".top nav").classList.toggle("show"));
-document.getElementById("requestForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent("Заявка с сайта ZLATAHAUS");const body=encodeURIComponent("Имя: "+d.get("name")+"\nТелефон: "+d.get("phone")+"\nТип мебели: "+d.get("kind")+"\nКомментарий: "+d.get("message"));location.href="mailto:Zlata2015@gmail.com?subject="+subject+"&body="+body;document.getElementById("formStatus").textContent="Откройте почтовое приложение и отправьте подготовленное письмо."});
+let catalogData;let activeGallery=[];let activeIndex=0;
+const $=id=>document.getElementById(id);
+const rub=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0);
+async function init(){
+ try{const response=await fetch('catalog.json');if(!response.ok)throw new Error('catalog.json не загружен');catalogData=await response.json();}
+ catch(err){console.error(err);$('categoryGrid').innerHTML='<p>Не удалось загрузить каталог. Проверьте, что catalog.json загружен рядом с index.html.</p>';return;}
+ renderCategories();renderMaterials();renderExtras();wireUI();$('year').textContent=new Date().getFullYear();updateDeliveryCost();
+}
+function renderCategories(){
+ $('categoryGrid').innerHTML=catalogData.categories.map((cat,i)=>`<button class="category-card" type="button" data-category="${cat.id}" aria-expanded="false" style="animation-delay:${i*.08}s"><img src="${cat.cover}" alt="${cat.title}" loading="lazy"><span class="open-mark">＋</span><span class="cat-copy"><b>${cat.title}</b><small>${cat.subtitle}</small></span></button>`).join('');
+ $('categoryGrid').querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>openGallery(btn.dataset.category,btn)));
+}
+function openGallery(id,button){
+ const cat=catalogData.categories.find(x=>x.id===id);if(!cat)return;
+ document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded',String(x===button)));
+ $('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=cat.images.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
+ activeGallery=cat.images;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+ $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(img=>img.addEventListener('click',()=>showLightbox(+img.dataset.lightbox)));
+}
+function renderMaterials(){
+ $('body').innerHTML='<option value="">Нужна консультация</option>'+catalogData.bodyMaterials.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('');
+ $('body').addEventListener('change',()=>{
+   const mat=catalogData.bodyMaterials[+$('body').value];$('bodyColor').innerHTML='<option value="">Выберите оттенок</option>';
+   $('swatchPalette').innerHTML='';$('colorHint').textContent=mat?'Выберите оттенок в палитре или списке.':'Выберите материал, затем оттенок.';
+   if(!mat)return;
+   mat.colors.forEach((c,i)=>{
+    const option=document.createElement('option');option.value=c.name;option.textContent=c.name;$('bodyColor').append(option);
+    const b=document.createElement('button');b.type='button';b.className='color-choice';b.innerHTML=`<i style="--swatch:${c.hex}"></i>${c.name}`;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{ $('bodyColor').value=c.name;document.querySelectorAll('.color-choice').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');});$('swatchPalette').append(b);
+   });
+ });
+ $('bodyColor').addEventListener('change',()=>document.querySelectorAll('.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===$('bodyColor').value))));
+}
+function renderExtras(){
+ $('extrasList').innerHTML=catalogData.extras.map(item=>`<div class="extra-row"><label class="extra-name"><input type="checkbox" data-extra="${item.id}"><span>${item.name}</span></label><div class="stepper" data-stepper="${item.id}"><button type="button" data-delta="-1" aria-label="Уменьшить количество">−</button><output>0</output><button type="button" data-delta="1" aria-label="Увеличить количество">＋</button></div></div>`).join('');
+ $('extrasList').querySelectorAll('.extra-row').forEach(row=>{
+  const check=row.querySelector('input[type=checkbox]'),out=row.querySelector('output');
+  row.querySelectorAll('[data-delta]').forEach(btn=>btn.addEventListener('click',()=>{
+   let n=Math.max(0,Math.min(99,+out.textContent+(+btn.dataset.delta)));out.textContent=n;check.checked=n>0;
+  }));
+  check.addEventListener('change',()=>{if(check.checked&&+out.textContent===0)out.textContent=1;if(!check.checked)out.textContent=0;});
+ });
+}
+function updateDeliveryCost(){
+ const stairs=$('lift').value==='Без лифта';const floor=Math.max(0,+$('floor').value||0);const sections=Math.max(1,+$('deliverySections').value||1);
+ $('deliveryCost').textContent=rub(stairs?floor*500*sections:0);
+}
+function wireUI(){
+ $('closeGallery').addEventListener('click',()=>{$('galleryPanel').hidden=true;document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded','false'));});
+ ['lift','floor','deliverySections'].forEach(id=>$(id).addEventListener('input',updateDeliveryCost));
+ document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const nav=document.querySelector('.mobile-links');nav.hidden=!nav.hidden;document.querySelector('.menu-toggle').setAttribute('aria-expanded',String(!nav.hidden));});
+ $('lightboxClose').addEventListener('click',hideLightbox);$('lightboxPrev').addEventListener('click',()=>showLightbox((activeIndex-1+activeGallery.length)%activeGallery.length));$('lightboxNext').addEventListener('click',()=>showLightbox((activeIndex+1)%activeGallery.length));
+ $('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))hideLightbox();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideLightbox();if(!$('lightbox').hidden&&e.key==='ArrowRight')showLightbox((activeIndex+1)%activeGallery.length);if(!$('lightbox').hidden&&e.key==='ArrowLeft')showLightbox((activeIndex-1+activeGallery.length)%activeGallery.length);});
+ $('estimateForm').addEventListener('submit',submitForm);
+}
+function showLightbox(i){activeIndex=i;const item=activeGallery[i];$('lightboxImage').src=item.src;$('lightboxImage').alt=item.alt;$('lightboxCaption').textContent=item.caption;$('lightbox').hidden=false;document.body.style.overflow='hidden';}
+function hideLightbox(){$('lightbox').hidden=true;document.body.style.overflow='';}
+function submitForm(e){
+ e.preventDefault();if(!$('estimateForm').reportValidity())return;
+ const get=id=>$(id).value.trim();
+ const selectedExtras=[...document.querySelectorAll('.extra-row')].map(row=>{const check=row.querySelector('input[type=checkbox]');return check.checked?`${check.parentElement.innerText.trim()}: ${row.querySelector('output').textContent}`:null;}).filter(Boolean);
+ const place=document.querySelector('input[name="deliveryPlace"]:checked')?.value||'Не указано';
+ const deliveryCharge=$('lift').value==='Без лифта'?Math.max(0,+get('floor')||0)*500*Math.max(1,+get('deliverySections')||1):0;
+ const color=get('bodyColor');
+ const rows=[
+ ['Тип мебели',get('kind')],['Помещение',get('room')],['Габариты, мм',`Ширина ${get('width')||'не указана'} × Высота ${get('height')||'не указана'} × Глубина ${get('depth')||'не указана'}`],
+ ['Количество изделий / секций',get('qty')],['Материал корпуса',get('body')?catalogData.bodyMaterials[+get('body')].name:'Нужна консультация'],['Цвет корпуса',color],['Фасады',get('front')],['Дополнительная комплектация',selectedExtras.join('; ')||'Не выбрана'],
+ ['Доставка',place],['Подъём',get('lift')],['Этаж',get('floor')],['Количество секций для подъёма',get('deliverySections')],['Стоимость подъёма по тарифу',rub(deliveryCharge)],['Сборка / монтаж',get('install')],['Адрес',get('address')],['Бюджет',get('budget')],['Комментарий',get('details')],['Имя',get('name')],['Телефон',get('phone')],['Email',get('email')]
+ ];
+ const body='Заявка на предварительный расчёт ZLATAHAUS\n\n'+rows.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n')+'\n\nПрошу связаться для уточнения данных и подготовки сметы.';
+ const subject='Заявка на расчёт мебели — '+get('kind');
+ $('formStatus').textContent='Подготовлено письмо с параметрами проекта. Откроется почтовое приложение.';
+ window.location.href='mailto:Zlata2015@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+document.addEventListener('DOMContentLoaded',init);

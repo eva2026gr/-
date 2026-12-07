@@ -1,47 +1,210 @@
 {
-  "brand": "ZLATAHAUS",
   "categories": [
     {
-      "id": "kitchen",
-      "title": "Кухни на заказ",
+      "id": "kitchens",
+      "title": "Кухни",
+      "subtitle": "Продуманная эргономика и тёплые фактуры",
+      "cover": "images/kitchen-01.webp",
       "images": [
-        "images/kitchen-01.webp",
-        "images/kitchen-02.webp"
+        {
+          "src": "images/kitchen-01.webp",
+          "alt": "Кухня с фасадами под натуральный дуб и каменной столешницей",
+          "caption": "Кухня в натуральном дубе"
+        },
+        {
+          "src": "images/kitchen-02.webp",
+          "alt": "Детали современной кухни с подсветкой",
+          "caption": "Детали и рабочая зона"
+        }
       ]
     },
     {
-      "id": "wardrobe",
-      "title": "Шкафы и гардеробные",
+      "id": "wardrobes",
+      "title": "Шкафы",
+      "subtitle": "Встроенные решения от стены до стены",
+      "cover": "images/wardrobe-01.webp",
       "images": [
-        "images/wardrobe-01.webp",
-        "images/wardrobe-02.webp",
-        "images/closet-01.webp"
+        {
+          "src": "images/wardrobe-01.webp",
+          "alt": "Встроенный шкаф в спальне в спокойных бежевых оттенках",
+          "caption": "Встроенный шкаф в спальне"
+        },
+        {
+          "src": "images/wardrobe-02.webp",
+          "alt": "Фасады и вертикальные ручки шкафа",
+          "caption": "Фасады и фурнитура"
+        }
+      ]
+    },
+    {
+      "id": "closets",
+      "title": "Гардеробные",
+      "subtitle": "Хранение, в котором у каждой вещи своё место",
+      "cover": "images/closet-01.webp",
+      "images": [
+        {
+          "src": "images/closet-01.webp",
+          "alt": "Гардеробная с открытыми полками и тёплой подсветкой",
+          "caption": "Гардеробная с подсветкой"
+        },
+        {
+          "src": "images/closet-02.webp",
+          "alt": "Система хранения с ящиками и полками",
+          "caption": "Наполнение и ящики"
+        }
       ]
     },
     {
       "id": "living",
-      "title": "Гостиные и мебель",
+      "title": "Гостиные",
+      "subtitle": "Медиа-зоны и мебель для общего пространства",
+      "cover": "images/living-01.webp",
       "images": [
-        "images/living-01.webp",
-        "images/living-02.webp"
-      ]
-    },
-    {
-      "id": "storage",
-      "title": "Системы хранения",
-      "images": [
-        "images/closet-01.webp",
-        "images/closet-02.webp"
+        {
+          "src": "images/living-01.webp",
+          "alt": "Гостиная с подвесной тумбой и деревянной стеновой панелью",
+          "caption": "Медиа-зона в гостиной"
+        },
+        {
+          "src": "images/living-02.webp",
+          "alt": "Детали современной гостиной и встроенного хранения",
+          "caption": "Встроенное хранение"
+        }
       ]
     }
   ],
-  "delivery": {
-    "stairsPerFloorPerSection": 500,
-    "currency": "RUB"
-  },
-  "contacts": {
-    "phone": "8-909-09-09-09",
-    "email": "Zlata2015@gmail.com",
-    "address": "194295, Санкт-Петербург, проспект Художников, дом 10"
-  }
+  "bodyMaterials": [
+    {
+      "name": "ЛДСП Egger / Kronospan",
+      "colors": [
+        {
+          "name": "Белый матовый",
+          "hex": "#eeeae1"
+        },
+        {
+          "name": "Кашемир",
+          "hex": "#c9bdae"
+        },
+        {
+          "name": "Серый графит",
+          "hex": "#555653"
+        },
+        {
+          "name": "Дуб натуральный",
+          "hex": "#b58b5e"
+        },
+        {
+          "name": "Орех",
+          "hex": "#79563e"
+        },
+        {
+          "name": "Чёрный",
+          "hex": "#292a29"
+        }
+      ]
+    },
+    {
+      "name": "МДФ",
+      "colors": [
+        {
+          "name": "Молочный",
+          "hex": "#eee5d7"
+        },
+        {
+          "name": "Песочный",
+          "hex": "#d6c3a7"
+        },
+        {
+          "name": "Оливковый",
+          "hex": "#777b60"
+        },
+        {
+          "name": "Тёмно-синий",
+          "hex": "#35445a"
+        }
+      ]
+    },
+    {
+      "name": "Фанера",
+      "colors": [
+        {
+          "name": "Берёзовая",
+          "hex": "#d7b98c"
+        },
+        {
+          "name": "Натуральная",
+          "hex": "#c69a68"
+        }
+      ]
+    },
+    {
+      "name": "Массив дерева",
+      "colors": [
+        {
+          "name": "Дуб",
+          "hex": "#b78b58"
+        },
+        {
+          "name": "Ясень",
+          "hex": "#d4bd96"
+        },
+        {
+          "name": "Орех",
+          "hex": "#775039"
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "drawers",
+      "name": "Дополнительные выдвижные ящики",
+      "unit": "шт."
+    },
+    {
+      "id": "shelves",
+      "name": "Дополнительные полки",
+      "unit": "шт."
+    },
+    {
+      "id": "sections",
+      "name": "Дополнительные секции / шкафы",
+      "unit": "сек."
+    },
+    {
+      "id": "rods",
+      "name": "Штанги для одежды",
+      "unit": "шт."
+    },
+    {
+      "id": "baskets",
+      "name": "Выдвижные корзины",
+      "unit": "шт."
+    },
+    {
+      "id": "lighting",
+      "name": "Подсветка",
+      "unit": "компл."
+    },
+    {
+      "id": "hinges",
+      "name": "Петли с доводчиками",
+      "unit": "шт."
+    },
+    {
+      "id": "lift",
+      "name": "Подъёмные механизмы",
+      "unit": "шт."
+    },
+    {
+      "id": "worktop",
+      "name": "Столешница",
+      "unit": "пог. м"
+    },
+    {
+      "id": "appliances",
+      "name": "Встроенная техника",
+      "unit": "компл."
+    }
+  ]
 }
