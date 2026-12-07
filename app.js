@@ -42,8 +42,9 @@ function renderExtras(){
  });
 }
 function updateDeliveryCost(){
- const stairs=$('lift').value==='Без лифта';const floor=Math.max(0,+$('floor').value||0);const sections=Math.max(1,+$('deliverySections').value||1);
- $('deliveryCost').textContent=rub(stairs?floor*500*sections:0);
+ const liftType=$('lift').value;const floor=Math.max(0,+$('floor').value||0);const sections=Math.max(1,+$('deliverySections').value||1);
+ const rate=liftType==='Без лифта'?500:(liftType==='Лифт'?200:0);
+ $('deliveryCost').textContent=rub(floor*rate*sections);
 }
 function wireUI(){
  $('closeGallery').addEventListener('click',()=>{$('galleryPanel').hidden=true;document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded','false'));});
@@ -61,7 +62,7 @@ function submitForm(e){
  const get=id=>$(id).value.trim();
  const selectedExtras=[...document.querySelectorAll('.extra-row')].map(row=>{const check=row.querySelector('input[type=checkbox]');return check.checked?`${check.parentElement.innerText.trim()}: ${row.querySelector('output').textContent}`:null;}).filter(Boolean);
  const place=document.querySelector('input[name="deliveryPlace"]:checked')?.value||'Не указано';
- const deliveryCharge=$('lift').value==='Без лифта'?Math.max(0,+get('floor')||0)*500*Math.max(1,+get('deliverySections')||1):0;
+ const liftType=get('lift');const deliveryRate=liftType==='Без лифта'?500:(liftType==='Лифт'?200:0);const deliveryCharge=Math.max(0,+get('floor')||0)*deliveryRate*Math.max(1,+get('deliverySections')||1);
  const color=get('bodyColor');
  const rows=[
  ['Тип мебели',get('kind')],['Помещение',get('room')],['Габариты, мм',`Ширина ${get('width')||'не указана'} × Высота ${get('height')||'не указана'} × Глубина ${get('depth')||'не указана'}`],
