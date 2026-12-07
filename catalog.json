@@ -4,15 +4,15 @@
       "id": "kitchens",
       "title": "Кухни",
       "subtitle": "Продуманная эргономика и тёплые фактуры",
-      "cover": "images/kitchen-01.webp",
+      "cover": "kitchen-01.webp",
       "images": [
         {
-          "src": "images/kitchen-01.webp",
+          "src": "kitchen-01.webp",
           "alt": "Кухня с фасадами под натуральный дуб и каменной столешницей",
           "caption": "Кухня в натуральном дубе"
         },
         {
-          "src": "images/kitchen-02.webp",
+          "src": "kitchen-02.webp",
           "alt": "Детали современной кухни с подсветкой",
           "caption": "Детали и рабочая зона"
         }
@@ -22,15 +22,15 @@
       "id": "wardrobes",
       "title": "Шкафы",
       "subtitle": "Встроенные решения от стены до стены",
-      "cover": "images/wardrobe-01.webp",
+      "cover": "wardrobe-01.webp",
       "images": [
         {
-          "src": "images/wardrobe-01.webp",
+          "src": "wardrobe-01.webp",
           "alt": "Встроенный шкаф в спальне в спокойных бежевых оттенках",
           "caption": "Встроенный шкаф в спальне"
         },
         {
-          "src": "images/wardrobe-02.webp",
+          "src": "wardrobe-02.webp",
           "alt": "Фасады и вертикальные ручки шкафа",
           "caption": "Фасады и фурнитура"
         }
@@ -40,15 +40,15 @@
       "id": "closets",
       "title": "Гардеробные",
       "subtitle": "Хранение, в котором у каждой вещи своё место",
-      "cover": "images/closet-01.webp",
+      "cover": "closet-01.webp",
       "images": [
         {
-          "src": "images/closet-01.webp",
+          "src": "closet-01.webp",
           "alt": "Гардеробная с открытыми полками и тёплой подсветкой",
           "caption": "Гардеробная с подсветкой"
         },
         {
-          "src": "images/closet-02.webp",
+          "src": "closet-02.webp",
           "alt": "Система хранения с ящиками и полками",
           "caption": "Наполнение и ящики"
         }
@@ -58,15 +58,15 @@
       "id": "living",
       "title": "Гостиные",
       "subtitle": "Медиа-зоны и мебель для общего пространства",
-      "cover": "images/living-01.webp",
+      "cover": "living-01.webp",
       "images": [
         {
-          "src": "images/living-01.webp",
+          "src": "living-01.webp",
           "alt": "Гостиная с подвесной тумбой и деревянной стеновой панелью",
           "caption": "Медиа-зона в гостиной"
         },
         {
-          "src": "images/living-02.webp",
+          "src": "living-02.webp",
           "alt": "Детали современной гостиной и встроенного хранения",
           "caption": "Встроенное хранение"
         }
