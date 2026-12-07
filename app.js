@@ -53,11 +53,17 @@ function wireUI(){
  kind.addEventListener('change',syncDresserFields);syncDresserFields();
  $('sendToCalculator')?.addEventListener('click',()=>{
   const selectedMaterial=$('body').value;
-  const data={kind:getValue('kind'),room:getValue('room'),width:+getValue('width')||0,height:+getValue('height')||0,depth:+getValue('depth')||0,qty:+getValue('qty')||1,body:selectedMaterial?catalogData.bodyMaterials[+selectedMaterial].name:'ЛДСП Egger / Kronospan',bodyColor:getValue('bodyColor'),front:getValue('front')||'ЛДСП',drawers:+getValue('dresserDrawers')||0,runner:getValue('dresserRunner')||'Стандартные',shelves:+getValue('dresserShelves')||0,handles:+getValue('dresserHandles')||0,deliveryPlace:document.querySelector('input[name="deliveryPlace"]:checked')?.value||'Не указано',lift:getValue('lift')||'Лифт',floor:+getValue('floor')||0,deliverySections:+getValue('deliverySections')||1,install:getValue('install')||'Пока не знаю',address:getValue('address')};
-  if(data.kind!=='Тумба / комод'){ $('calculatorTransferStatus').textContent='Передача доступна для позиции «Тумба / комод». Выберите её в первом разделе.';return; }
-  if(!data.width||!data.height||!data.depth){$('calculatorTransferStatus').textContent='Укажите ширину, высоту и глубину комода в миллиметрах.';return;}
-  localStorage.setItem('zlatahausDresserEstimate',JSON.stringify(data));
-  $('calculatorTransferStatus').textContent='Параметры сохранены. Открываем смету с заполненными данными…';
+  const extras={};
+  document.querySelectorAll('.extra-row').forEach(row=>{
+   const id=row.querySelector('input[type="checkbox"]')?.dataset.extra;
+   const count=+(row.querySelector('output')?.textContent||0);
+   if(id&&count)extras[id]=count;
+  });
+  const data={kind:getValue('kind'),room:getValue('room'),width:+getValue('width')||0,height:+getValue('height')||0,depth:+getValue('depth')||0,qty:+getValue('qty')||1,body:selectedMaterial?catalogData.bodyMaterials[+selectedMaterial].name:'ЛДСП Egger / Kronospan',bodyColor:getValue('bodyColor'),front:getValue('front')||'ЛДСП',drawers:+getValue('dresserDrawers')||extras.drawers||0,runner:getValue('dresserRunner')||'Стандартные',shelves:+getValue('dresserShelves')||extras.shelves||0,handles:+getValue('dresserHandles')||0,extras,deliveryPlace:document.querySelector('input[name="deliveryPlace"]:checked')?.value||'Не указано',lift:getValue('lift')||'Лифт',floor:+getValue('floor')||0,deliverySections:+getValue('deliverySections')||1,install:getValue('install')||'Пока не знаю',address:getValue('address')};
+  if(!data.kind){$('calculatorTransferStatus').textContent='Сначала выберите тип мебели.';return;}
+  if(!data.width||!data.height||!data.depth){$('calculatorTransferStatus').textContent='Укажите ширину, высоту и глубину изделия в миллиметрах.';return;}
+  localStorage.setItem('zlatahausFurnitureEstimate',JSON.stringify(data));
+  $('calculatorTransferStatus').textContent='Параметры сохранены. Открываем смету с рассчитанными модулями и комплектующими…';
   window.location.href='calculator.html?from=request';
  });
 
