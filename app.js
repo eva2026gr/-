@@ -46,7 +46,21 @@ function updateDeliveryCost(){
  const rate=liftType==='Без лифта'?500:(liftType==='Лифт'?200:0);
  $('deliveryCost').textContent=rub(floor*rate*sections);
 }
+function getValue(id){return $(id)?.value?.trim()||'';}
 function wireUI(){
+ const kind=$('kind'),dresserFields=$('dresserFields');
+ const syncDresserFields=()=>{if(dresserFields)dresserFields.hidden=kind.value!=='Тумба / комод';};
+ kind.addEventListener('change',syncDresserFields);syncDresserFields();
+ $('sendToCalculator')?.addEventListener('click',()=>{
+  const selectedMaterial=$('body').value;
+  const data={kind:getValue('kind'),room:getValue('room'),width:+getValue('width')||0,height:+getValue('height')||0,depth:+getValue('depth')||0,qty:+getValue('qty')||1,body:selectedMaterial?catalogData.bodyMaterials[+selectedMaterial].name:'ЛДСП Egger / Kronospan',bodyColor:getValue('bodyColor'),front:getValue('front')||'ЛДСП',drawers:+getValue('dresserDrawers')||0,runner:getValue('dresserRunner')||'Стандартные',shelves:+getValue('dresserShelves')||0,handles:+getValue('dresserHandles')||0,lift:getValue('lift')||'Лифт',floor:+getValue('floor')||0,deliverySections:+getValue('deliverySections')||1,install:getValue('install')||'Пока не знаю',address:getValue('address')};
+  if(data.kind!=='Тумба / комод'){ $('calculatorTransferStatus').textContent='Передача доступна для позиции «Тумба / комод». Выберите её в первом разделе.';return; }
+  if(!data.width||!data.height||!data.depth){$('calculatorTransferStatus').textContent='Укажите ширину, высоту и глубину комода в миллиметрах.';return;}
+  localStorage.setItem('zlatahausDresserEstimate',JSON.stringify(data));
+  $('calculatorTransferStatus').textContent='Параметры сохранены. Открываем смету с заполненными данными…';
+  window.location.href='calculator.html?from=request';
+ });
+
  $('closeGallery').addEventListener('click',()=>{$('galleryPanel').hidden=true;document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded','false'));});
  ['lift','floor','deliverySections'].forEach(id=>$(id).addEventListener('input',updateDeliveryCost));
  document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const nav=document.querySelector('.mobile-links');nav.hidden=!nav.hidden;document.querySelector('.menu-toggle').setAttribute('aria-expanded',String(!nav.hidden));});
