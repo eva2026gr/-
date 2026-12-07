@@ -97,3 +97,14 @@ footer{background:#2c211a}
 @keyframes galleryPanelIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes galleryPhotoIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark path,.brand-word,.gallery-panel,.gallery-item{animation:none!important}.gallery-item img,.gallery-item figcaption{transition:none!important}}
+
+/* Floating contact shortcuts */
+.messenger-rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:10px}
+.messenger-link{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;color:#fff;box-shadow:0 5px 18px #24160f30;transition:transform .22s ease,box-shadow .22s ease;text-decoration:none}
+.messenger-link svg{width:23px;height:23px}
+.messenger-link span{position:absolute;right:58px;white-space:nowrap;padding:7px 10px;border-radius:8px;background:#2c211a;color:#fff;font:11px 'DM Sans',sans-serif;opacity:0;transform:translateX(5px);pointer-events:none;transition:.2s}
+.messenger-link:hover{transform:translateX(-4px) scale(1.06);box-shadow:0 8px 22px #24160f40}
+.messenger-link:hover span,.messenger-link:focus-visible span{opacity:1;transform:translateX(0)}
+.messenger-max{background:#7865d8}.messenger-telegram{background:#279bd3}.messenger-whatsapp{background:#269b58}
+@media(max-width:600px){.messenger-rail{right:10px;top:auto;bottom:18px;transform:none;gap:8px}.messenger-link{width:43px;height:43px}.messenger-link span{display:none}}
+@media(prefers-reduced-motion:reduce){.messenger-link,.messenger-link span{transition:none}}
