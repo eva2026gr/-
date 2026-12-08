@@ -7,18 +7,9 @@
       "cover": "kitchen-01.webp",
       "images": [
         {
-          "src": "https://images.unsplash.com/photo-1752254873481-6b6095601f38?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Светлая кухня с фасадами под светлый дуб, островом и мягкой подсветкой",
-          "caption": "Кухня с островом и тёплой подсветкой",
-          "category": "Кухни",
-          "source": "https://unsplash.com/license"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1745835449652-72ec0de4f732?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Минималистичная кухня в оттенке кашемир с лаконичными фасадами",
-          "caption": "Кашемир и спокойная геометрия",
-          "category": "Кухни",
-          "source": "https://unsplash.com/license"
+          "src": "kitchen-02.webp",
+          "alt": "Дополнительный вариант дизайна: Кухни ZLATAHAUS",
+          "caption": "Дополнительный вариант дизайна"
         }
       ]
     },
@@ -29,18 +20,9 @@
       "cover": "wardrobe-01.webp",
       "images": [
         {
-          "src": "https://images.unsplash.com/photo-1721901944646-8b7da57bea7e?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Встроенный шкаф с белыми раздвижными фасадами и секцией открытого хранения",
-          "caption": "Раздвижные фасады и зеркало",
-          "category": "Шкафы",
-          "source": "https://unsplash.com/license"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1672137233327-37b0c1049e77?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Современная гардеробная система с фасадами тауп, зеркалом и тёплой подсветкой",
-          "caption": "Шкаф с открытой нишей и подсветкой",
-          "category": "Шкафы",
-          "source": "https://unsplash.com/license"
+          "src": "wardrobe-02.webp",
+          "alt": "Дополнительный вариант дизайна: Шкафы ZLATAHAUS",
+          "caption": "Дополнительный вариант дизайна"
         }
       ]
     },
@@ -51,18 +33,9 @@
       "cover": "closet-01.webp",
       "images": [
         {
-          "src": "https://images.unsplash.com/photo-1751806524616-47dd4fabd68d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Гардеробная зона с тёплыми деревянными панелями и подсветкой",
-          "caption": "Гардеробная с открытыми секциями",
-          "category": "Гардеробные",
-          "source": "https://unsplash.com/license"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1722604532227-4b76797218aa?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Гардеробная с открытыми полками, выдвижными корзинами и местом для одежды",
-          "caption": "Рациональное хранение и корзины",
-          "category": "Гардеробные",
-          "source": "https://unsplash.com/license"
+          "src": "closet-02.webp",
+          "alt": "Дополнительный вариант дизайна: Гардеробные ZLATAHAUS",
+          "caption": "Дополнительный вариант дизайна"
         }
       ]
     },
@@ -73,18 +46,9 @@
       "cover": "living-01.webp",
       "images": [
         {
-          "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Гостиная с деревянной медиа-стеной и встроенными шкафами",
-          "caption": "Медиа-зона с натуральным деревом",
-          "category": "Гостиные",
-          "source": "https://unsplash.com/license"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1762529716272-b316f61502e7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Светлая гостиная с натуральными фактурами, мягкой мебелью и системой хранения",
-          "caption": "Гостиная в нейтральной палитре",
-          "category": "Гостиные",
-          "source": "https://unsplash.com/license"
+          "src": "living-02.webp",
+          "alt": "Дополнительный вариант дизайна: Гостиные ZLATAHAUS",
+          "caption": "Дополнительный вариант дизайна"
         }
       ]
     }
@@ -230,39 +194,28 @@
   },
   "portfolio": [
     {
-      "src": "https://images.unsplash.com/photo-1769326541248-5e09a8ace25b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Светлая кухня с фасадами в оттенке слоновой кости и деревянным островом",
-      "caption": "Кухня с островом",
+      "src": "kitchen-01.webp",
+      "alt": "Интерьер кухни ZLATAHAUS",
       "category": "Кухни",
-      "source": "https://unsplash.com/license"
+      "caption": "Кухня — тёплые натуральные фактуры"
     },
     {
-      "src": "https://images.unsplash.com/photo-1761656630581-69a58e4e1c09?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Кухня с фасадами из тёплого дерева и светлой столешницей",
-      "caption": "Кухня с натуральной текстурой",
-      "category": "Кухни",
-      "source": "https://unsplash.com/license"
+      "src": "wardrobe-01.webp",
+      "alt": "Интерьер со встроенным шкафом ZLATAHAUS",
+      "category": "Шкафы",
+      "caption": "Встроенный шкаф — лаконичные фасады"
     },
     {
-      "src": "https://images.unsplash.com/photo-1560185127-2d06c6d08d3d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Кухня с тёмными деревянными фасадами и островом",
-      "caption": "Контраст дерева и камня",
-      "category": "Кухни",
-      "source": "https://unsplash.com/license"
+      "src": "closet-01.webp",
+      "alt": "Интерьер гардеробной ZLATAHAUS",
+      "category": "Гардеробные",
+      "caption": "Гардеробная — продуманное хранение"
     },
     {
-      "src": "https://images.unsplash.com/photo-1771287490583-ab03482ba338?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Деталь кухни: деревянные фасады, открытые полки и мраморный фартук",
-      "caption": "Фактура и детали кухни",
-      "category": "Кухни",
-      "source": "https://unsplash.com/license"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1767963758785-b9def36c13e3?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Тумба из натурального дерева с рифлёными фасадами",
-      "caption": "Тумба с выразительной фактурой",
-      "category": "Тумбы и комоды",
-      "source": "https://unsplash.com/license"
+      "src": "living-01.webp",
+      "alt": "Интерьер гостиной ZLATAHAUS",
+      "category": "Гостиные",
+      "caption": "Гостиная — мебельная композиция"
     }
   ]
 }
