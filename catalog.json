@@ -8,15 +8,17 @@
       "images": [
         {
           "src": "https://images.unsplash.com/photo-1752254873481-6b6095601f38?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Светлая кухня ZLATAHAUS с островом, фасадами под светлый дуб и мягкой подсветкой",
+          "alt": "Светлая кухня с фасадами под светлый дуб, островом и мягкой подсветкой",
           "caption": "Кухня с островом и тёплой подсветкой",
-          "source": "https://unsplash.com/"
+          "category": "Кухни",
+          "source": "https://unsplash.com/license"
         },
         {
           "src": "https://images.unsplash.com/photo-1745835449652-72ec0de4f732?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
           "alt": "Минималистичная кухня в оттенке кашемир с лаконичными фасадами",
           "caption": "Кашемир и спокойная геометрия",
-          "source": "https://unsplash.com/"
+          "category": "Кухни",
+          "source": "https://unsplash.com/license"
         }
       ]
     },
@@ -30,13 +32,15 @@
           "src": "https://images.unsplash.com/photo-1721901944646-8b7da57bea7e?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
           "alt": "Встроенный шкаф с белыми раздвижными фасадами и секцией открытого хранения",
           "caption": "Раздвижные фасады и зеркало",
-          "source": "https://unsplash.com/"
+          "category": "Шкафы",
+          "source": "https://unsplash.com/license"
         },
         {
-          "src": "https://images.unsplash.com/photo-1778731660303-1fa5ede75477?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Компактный встроенный шкаф с деревянными фасадами, полками и ящиками",
-          "caption": "Дерево и продуманное наполнение",
-          "source": "https://unsplash.com/"
+          "src": "https://images.unsplash.com/photo-1672137233327-37b0c1049e77?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+          "alt": "Современная гардеробная система с фасадами тауп, зеркалом и тёплой подсветкой",
+          "caption": "Шкаф с открытой нишей и подсветкой",
+          "category": "Шкафы",
+          "source": "https://unsplash.com/license"
         }
       ]
     },
@@ -50,13 +54,15 @@
           "src": "https://images.unsplash.com/photo-1751806524616-47dd4fabd68d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
           "alt": "Гардеробная зона с тёплыми деревянными панелями и подсветкой",
           "caption": "Гардеробная с открытыми секциями",
-          "source": "https://unsplash.com/"
+          "category": "Гардеробные",
+          "source": "https://unsplash.com/license"
         },
         {
-          "src": "https://images.unsplash.com/photo-1778731660303-1fa5ede75477?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Встроенная гардеробная с деревянными полками, штангами и выдвижными ящиками",
-          "caption": "Хранение с ящиками и полками",
-          "source": "https://unsplash.com/"
+          "src": "https://images.unsplash.com/photo-1722604532227-4b76797218aa?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+          "alt": "Гардеробная с открытыми полками, выдвижными корзинами и местом для одежды",
+          "caption": "Рациональное хранение и корзины",
+          "category": "Гардеробные",
+          "source": "https://unsplash.com/license"
         }
       ]
     },
@@ -67,16 +73,18 @@
       "cover": "living-01.webp",
       "images": [
         {
-          "src": "https://images.unsplash.com/photo-1767963758785-b9def36c13e3?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-          "alt": "Деревянная тумба с рифлёными фасадами и лаконичным декором",
-          "caption": "Тумба с рифлёными фасадами",
-          "source": "https://unsplash.com/"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1200",
+          "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
           "alt": "Гостиная с деревянной медиа-стеной и встроенными шкафами",
           "caption": "Медиа-зона с натуральным деревом",
-          "source": "https://unsplash.com/"
+          "category": "Гостиные",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "src": "https://images.unsplash.com/photo-1762529716272-b316f61502e7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+          "alt": "Светлая гостиная с натуральными фактурами, мягкой мебелью и системой хранения",
+          "caption": "Гостиная в нейтральной палитре",
+          "category": "Гостиные",
+          "source": "https://unsplash.com/license"
         }
       ]
     }
@@ -222,40 +230,39 @@
   },
   "portfolio": [
     {
+      "src": "https://images.unsplash.com/photo-1769326541248-5e09a8ace25b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "alt": "Светлая кухня с фасадами в оттенке слоновой кости и деревянным островом",
+      "caption": "Кухня с островом",
+      "category": "Кухни",
+      "source": "https://unsplash.com/license"
+    },
+    {
       "src": "https://images.unsplash.com/photo-1761656630581-69a58e4e1c09?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
       "alt": "Кухня с фасадами из тёплого дерева и светлой столешницей",
       "caption": "Кухня с натуральной текстурой",
-      "source": "Кухни"
+      "category": "Кухни",
+      "source": "https://unsplash.com/license"
     },
     {
       "src": "https://images.unsplash.com/photo-1560185127-2d06c6d08d3d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
       "alt": "Кухня с тёмными деревянными фасадами и островом",
       "caption": "Контраст дерева и камня",
-      "source": "Кухни"
+      "category": "Кухни",
+      "source": "https://unsplash.com/license"
     },
     {
       "src": "https://images.unsplash.com/photo-1771287490583-ab03482ba338?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
       "alt": "Деталь кухни: деревянные фасады, открытые полки и мраморный фартук",
       "caption": "Фактура и детали кухни",
-      "source": "Кухни"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1762529716272-b316f61502e7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Светлая гостиная с диваном, натуральным деревом и комодом",
-      "caption": "Гостиная в нейтральной палитре",
-      "source": "Гостиные"
+      "category": "Кухни",
+      "source": "https://unsplash.com/license"
     },
     {
       "src": "https://images.unsplash.com/photo-1767963758785-b9def36c13e3?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Комод из натурального дерева с вертикальной фрезеровкой фасадов",
-      "caption": "Комод с выразительной фактурой",
-      "source": "Тумбы и комоды"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1761656630581-69a58e4e1c09?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-      "alt": "Кухня с деревянными фасадами, светлой столешницей и современной техникой",
-      "caption": "Кухня с лаконичными фасадами",
-      "source": "Кухни"
+      "alt": "Тумба из натурального дерева с рифлёными фасадами",
+      "caption": "Тумба с выразительной фактурой",
+      "category": "Тумбы и комоды",
+      "source": "https://unsplash.com/license"
     }
   ]
 }
