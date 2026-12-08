@@ -1,34 +1,15 @@
 let catalogData;let activeGallery=[];let activeIndex=0;
 const $=id=>document.getElementById(id);
 const rub=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0);
-async function loadArchiveCatalog(){
- const archiveUrl='./ZLATAHAUS_user_images_integrated%20(3).zip';
- const response=await fetch(archiveUrl,{cache:'no-store'});
- if(!response.ok)throw new Error('Не удалось загрузить архив с фотографиями: '+response.status);
- if(!window.JSZip)throw new Error('Не загрузилась библиотека распаковки фотографий');
- const zip=await JSZip.loadAsync(await response.arrayBuffer());
- const catalogFile=zip.file('--main/catalog.json');
- if(!catalogFile)throw new Error('В архиве не найден каталог изображений');
- catalogData=JSON.parse(await catalogFile.async('string'));
- const paths=new Set();
- catalogData.categories.forEach(cat=>{if(cat.cover)paths.add(cat.cover);(cat.images||[]).forEach(im=>im.src&&paths.add(im.src));});
- (catalogData.portfolio||[]).forEach(im=>im.src&&paths.add(im.src));
- const urls={};
- for(const path of paths){
-  const entry=zip.file('--main/'+path);
-  if(!entry)throw new Error('В архиве отсутствует файл '+path);
-  const blob=await entry.async('blob');
-  urls[path]=URL.createObjectURL(new Blob([blob],{type:'image/webp'}));
- }
- catalogData.categories.forEach(cat=>{cat.cover=urls[cat.cover];(cat.images||[]).forEach(im=>im.src=urls[im.src]);});
- (catalogData.portfolio||[]).forEach(im=>im.src=urls[im.src]);
-}
 async function init(){
- try{await loadArchiveCatalog();}
- catch(err){
-  console.error('Архив ZLATAHAUS не загружен:',err);
-  try{const response=await fetch('catalog.json');if(!response.ok)throw new Error('catalog.json не загружен');catalogData=await response.json();}
-  catch(fallbackError){console.error(fallbackError);$('categoryGrid').innerHTML='<p>Не удалось загрузить каталог. Обновите страницу позднее.</p>';return;}
+ try{
+  const response=await fetch('./catalog.json',{cache:'no-cache'});
+  if(!response.ok)throw new Error('catalog.json не загружен: '+response.status);
+  catalogData=await response.json();
+ }catch(err){
+  console.error('Ошибка загрузки каталога ZLATAHAUS:',err);
+  $('categoryGrid').innerHTML='<p>Не удалось загрузить каталог. Обновите страницу позднее.</p>';
+  return;
  }
  renderCategories();renderPortfolio();renderMaterials();renderExtras();wireUI();$('year').textContent=new Date().getFullYear();updateDeliveryCost();
 }
