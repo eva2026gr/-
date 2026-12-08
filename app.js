@@ -13,9 +13,9 @@ function renderCategories(){
 function openGallery(id,button){
  const cat=catalogData.categories.find(x=>x.id===id);if(!cat)return;
  document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded',String(x===button)));
- const galleryImages=(cat.images||[]).filter((im,i,all)=>im.src&&all.findIndex(x=>x.src===im.src)===i);$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
+ const galleryImages=(cat.images||[]).filter((im,i,all)=>im.src&&all.findIndex(x=>x.src===im.src)===i);$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<button class="gallery-item gallery-open" type="button" data-lightbox="${i}" aria-label="Открыть фотографию: ${im.caption}"><img src="${im.src}" alt="${im.alt}" loading="lazy"><span class="gallery-zoom" aria-hidden="true">＋</span><span class="gallery-caption">${im.caption}</span></button>`).join('');
  activeGallery=galleryImages;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
- $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(img=>img.addEventListener('click',()=>showLightbox(+img.dataset.lightbox)));
+ $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(btn=>btn.addEventListener('click',()=>showLightbox(+btn.dataset.lightbox)));
 }
 function renderPortfolio(){
  const items=(catalogData.portfolio||[]).filter((im,i,all)=>im.src&&all.findIndex(x=>x.src===im.src)===i);
