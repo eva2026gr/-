@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#263a31">
-<title>Смета златахаус</title>
+<title>Смета ZLATAHAUS</title>
 <style>
 :root{--ink:#263a31;--muted:#69756d;--paper:#f6f5ef;--card:#fff;--line:#dfe4dc;--accent:#b77c50;--soft:#edf1e9}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
 header{background:var(--ink);color:#fff;padding:34px 20px}header .wrap,main{max-width:1120px;margin:auto}header p{color:#d9e2d9;margin:8px 0 0}
-h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:-.03em}h2{font-size:21px;margin:0 0 14px}
+h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:-.03em}.brand-head{display:flex;align-items:center;gap:18px}.brand-mascot{width:112px;height:112px;object-fit:cover;object-position:right center;border-radius:16px;border:2px solid #d6b38d}h2{font-size:21px;margin:0 0 14px}
 main{padding:26px 18px 56px}.intro{margin:0 0 20px;color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #263a3109}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{flex:1 1 180px}label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -20,11 +20,11 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.total{background:var(--soft);border-radius:12px;padding:14px}.total span{display:block;color:var(--muted);font-size:13px}.total strong{font-size:22px}
 .note{font-size:13px;color:var(--muted)}.warning{border-left:4px solid var(--accent);padding:10px 14px;background:#fbf4ed;border-radius:0 9px 9px 0;color:#694b36}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
-@media print{#priceLibrary,.intro,.prepay-note{display:none!important}body{background:#fff}header{background:#fff;color:#000;padding:10px 0}header p,.actions,.no-print{display:none!important}.panel{box-shadow:none;break-inside:avoid;border:1px solid #ccc}main{padding:0}.table-wrap{overflow:visible}table{min-width:0}td input{border:0;padding:0}button{display:none}}
+@media(max-width:600px){.brand-mascot{width:78px;height:78px}}@media print{.brand-head{display:flex!important}.brand-mascot{width:92px;height:92px;print-color-adjust:exact;-webkit-print-color-adjust:exact}#priceLibrary,.intro,.prepay-note{display:none!important}body{background:#fff}header{background:#fff;color:#000;padding:10px 0}header p,.actions,.no-print{display:none!important}.panel{box-shadow:none;break-inside:avoid;border:1px solid #ccc}main{padding:0}.table-wrap{overflow:visible}table{min-width:0}td input{border:0;padding:0}button{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>ZLATAHAUS</h1><p>Калькулятор мебельной сметы</p></div></header>
+<header><div class="wrap brand-head"><img id="brandMascot" src="hero-zlatahaus.webp" alt="Овечка — талисман ZLATAHAUS"><div><h1>ZLATAHAUS</h1><p>Калькулятор мебельной сметы</p></div></div></header>
 <main>
 <p class="intro">Соберите предварительную смету на мебель по индивидуальным размерам. Изменяйте позиции, количество и цены — итог пересчитывается автоматически.</p><p class="prepay-note">✦ При полной 100% оплате заказа предоставляется скидка 10%.</p>
 <div class="panel">
@@ -75,7 +75,7 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <div class="panel"><h2>Важно</h2><p class="warning">Это предварительный калькулятор. Он не выполняет карту раскроя, проверку совместимости фурнитуры, деталировку по чертежам или автоматический расчёт отходов. Точная стоимость определяется после замера, проекта и подтверждения спецификации.</p><p class="note">Калькулятор работает прямо в браузере: введённые данные не отправляются на сервер и не сохраняются в базе. Файл размещён в публичном репозитории — его код и встроенные демонстрационные значения доступны посетителям сайта. Не вносите сюда конфиденциальные закупочные цены.</p></div>
 <div class="footer">ZLATAHAUS · Санкт-Петербург · 8-909-09-09-09 · Zlata2015@gmail.com</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/dist/index.umd.js"></script>
 <script>
 const starter=[
@@ -115,27 +115,52 @@ function getEstimateExportData(){
  const markup=base*margin/100,discountSum=(base+markup)*discount/100,grand=base+markup-discountSum;
  return {client:document.getElementById('client').value.trim()||'Не указан',kind:document.getElementById('kind').value,margin,discount,prepay:document.getElementById('fullPrepay').checked,items,base,markup,discountSum,grand,date:new Date().toLocaleDateString('ru-RU')};
 }
-function exportRows(d){return [['СМЕТА ЗЛАТАХАУС'],['Клиент / объект',d.client],['Тип мебели',d.kind],['Дата',d.date],[],['№','Наименование','Категория','Количество','Цена за единицу, ₽','Сумма, ₽'],...d.items.map((x,i)=>[i+1,x.name,x.cat,x.qty,x.price,x.sum]),[],['Материалы и работы',d.base],['Наценка, '+d.margin+'%',d.markup],['Скидка, '+d.discount+'%',-d.discountSum],['ИТОГО ДЛЯ КЛИЕНТА',d.grand],[],['ZLATAHAUS · 8-909-09-09-09 · Zlata2015@gmail.com']]}
+function exportRows(d){return [['СМЕТА ZLATAHAUS'],['Клиент / объект',d.client],['Тип мебели',d.kind],['Дата',d.date],[],['№','Наименование','Категория','Количество','Цена за единицу, ₽','Сумма, ₽'],...d.items.map((x,i)=>[i+1,x.name,x.cat,x.qty,x.price,x.sum]),[],['Материалы и работы',d.base],['Наценка, '+d.margin+'%',d.markup],['Скидка, '+d.discount+'%',-d.discountSum],['ИТОГО ДЛЯ КЛИЕНТА',d.grand],[],['ZLATAHAUS · 8-909-09-09-09 · Zlata2015@gmail.com']]}
 function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
-document.getElementById('exportXlsx').addEventListener('click',()=>{
+async function getMascotPng(){
+ const img=document.getElementById('brandMascot');
+ if(!img)throw new Error('Не найден талисман ZLATAHAUS');
+ if(!img.complete)await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+ const w=img.naturalWidth,h=img.naturalHeight;
+ const canvas=document.createElement('canvas');canvas.width=360;canvas.height=360;
+ const ctx=canvas.getContext('2d');
+ const cropW=Math.floor(w*.48),sx=w-cropW,side=Math.min(cropW,h),sy=Math.max(0,Math.floor((h-side)*.12));
+ ctx.fillStyle='#fff8ef';ctx.fillRect(0,0,360,360);ctx.drawImage(img,sx,sy,side,side,0,0,360,360);
+ const url=canvas.toDataURL('image/png');return {base64:url.split(',')[1],bytes:await (await fetch(url)).arrayBuffer()};
+}
+document.getElementById('exportXlsx').addEventListener('click',async()=>{
  const d=getEstimateExportData();
- if(!window.XLSX){alert('Не удалось загрузить модуль Excel. Проверьте подключение к интернету и повторите попытку.');return}
- const ws=XLSX.utils.aoa_to_sheet(exportRows(d));ws['!cols']=[{wch:8},{wch:42},{wch:18},{wch:14},{wch:20},{wch:18}];
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Смета');XLSX.writeFile(wb,'Смета златахаус.xlsx');
+ if(!window.ExcelJS){alert('Не удалось загрузить модуль Excel. Проверьте подключение к интернету и повторите попытку.');return}
+ try{
+  const mascot=await getMascotPng(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Смета');
+  ws.mergeCells('A1:B1');ws.getCell('A1').value='СМЕТА ZLATAHAUS';ws.getCell('A1').font={bold:true,size:18,color:{argb:'FF263A31'}};
+  const imageId=wb.addImage({base64:'data:image/png;base64,'+mascot.base64,extension:'png'});ws.addImage(imageId,{tl:{col:4,row:0},br:{col:6,row:6}});
+  ws.addRow(['Клиент / объект',d.client]);ws.addRow(['Тип мебели',d.kind]);ws.addRow(['Дата',d.date]);ws.addRow([]);
+  const head=ws.addRow(['№','Наименование','Категория','Количество','Цена за единицу, ₽','Сумма, ₽']);head.font={bold:true,color:{argb:'FFFFFFFF'}};head.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF263A31'}};
+  d.items.forEach((x,i)=>ws.addRow([i+1,x.name,x.cat,x.qty,x.price,x.sum]));
+  ws.addRow([]);ws.addRow(['Материалы и работы',d.base]);ws.addRow(['Наценка, '+d.margin+'%',d.markup]);ws.addRow(['Скидка, '+d.discount+'%',-d.discountSum]);
+  const total=ws.addRow(['ИТОГО ДЛЯ КЛИЕНТА',d.grand]);total.font={bold:true,size:14,color:{argb:'FF263A31'}};
+  ws.columns=[{width:8},{width:42},{width:18},{width:14},{width:22},{width:20}];
+  ws.eachRow(row=>row.eachCell(cell=>{cell.alignment={vertical:'middle',wrapText:true};if(cell.value&&typeof cell.value==='number')cell.numFmt='#,##0.00 ₽'}));
+  const blob=await wb.xlsx.writeBuffer();downloadBlob(new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Смета ZLATAHAUS.xlsx');
+ }catch(e){console.error(e);alert('Не удалось добавить изображение талисмана или сформировать Excel. Проверьте подключение и повторите попытку.')}
 });
 document.getElementById('exportDocx').addEventListener('click',async()=>{
  const d=getEstimateExportData(),lib=window.docx;
  if(!lib){alert('Не удалось загрузить модуль Word. Проверьте подключение к интернету и повторите попытку.');return}
- const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel,AlignmentType}=lib;
- const cell=(text,bold=false)=>new TableCell({children:[new Paragraph({children:[new TextRun({text:String(text),bold})]})]});
- const header=['№','Наименование','Категория','Кол-во','Цена, ₽','Сумма, ₽'];
- const tableRows=[new TableRow({children:header.map(x=>cell(x,true))}),...d.items.map((x,i)=>new TableRow({children:[cell(i+1),cell(x.name),cell(x.cat),cell(x.qty),cell(rub(x.price)),cell(rub(x.sum))]}))];
- const summary=[new Paragraph({text:'Материалы и работы: '+rub(d.base)}),new Paragraph({text:'Наценка ('+d.margin+'%): '+rub(d.markup)}),new Paragraph({text:'Скидка ('+d.discount+'%): −'+rub(d.discountSum)}),new Paragraph({children:[new TextRun({text:'ИТОГО ДЛЯ КЛИЕНТА: '+rub(d.grand),bold:true,size:28})]})];
- const doc=new Document({sections:[{children:[new Paragraph({text:'СМЕТА ЗЛАТАХАУС',heading:HeadingLevel.TITLE}),new Paragraph({text:'Клиент / объект: '+d.client}),new Paragraph({text:'Тип мебели: '+d.kind+'    Дата: '+d.date}),new Paragraph({text:' '}),new Table({rows:tableRows,width:{size:100,type:WidthType.PERCENTAGE}}),new Paragraph({text:' '}),...summary,new Paragraph({text:' '}),new Paragraph({text:'ZLATAHAUS · 8-909-09-09-09 · Zlata2015@gmail.com'})]}]});
- downloadBlob(await Packer.toBlob(doc),'Смета златахаус.docx');
+ try{
+  const mascot=await getMascotPng(),{Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel,ImageRun}=lib;
+  const cell=(text,bold=false)=>new TableCell({children:[new Paragraph({children:[new TextRun({text:String(text),bold})]})]});
+  const header=['№','Наименование','Категория','Кол-во','Цена, ₽','Сумма, ₽'];
+  const tableRows=[new TableRow({children:header.map(x=>cell(x,true))}),...d.items.map((x,i)=>new TableRow({children:[cell(i+1),cell(x.name),cell(x.cat),cell(x.qty),cell(rub(x.price)),cell(rub(x.sum))]}))];
+  const summary=[new Paragraph({text:'Материалы и работы: '+rub(d.base)}),new Paragraph({text:'Наценка ('+d.margin+'%): '+rub(d.markup)}),new Paragraph({text:'Скидка ('+d.discount+'%): −'+rub(d.discountSum)}),new Paragraph({children:[new TextRun({text:'ИТОГО ДЛЯ КЛИЕНТА: '+rub(d.grand),bold:true,size:28})]})];
+  const doc=new Document({sections:[{children:[new Paragraph({children:[new ImageRun({data:new Uint8Array(mascot.bytes),transformation:{width:112,height:112}})]}),new Paragraph({text:'СМЕТА ZLATAHAUS',heading:HeadingLevel.TITLE}),new Paragraph({text:'Клиент / объект: '+d.client}),new Paragraph({text:'Тип мебели: '+d.kind+'    Дата: '+d.date}),new Paragraph({text:' '}),new Table({rows:tableRows,width:{size:100,type:WidthType.PERCENTAGE}}),new Paragraph({text:' '}),...summary,new Paragraph({text:' '}),new Paragraph({text:'ZLATAHAUS · 8-909-09-09-09 · Zlata2015@gmail.com'})]}]});
+  downloadBlob(await Packer.toBlob(doc),'Смета ZLATAHAUS.docx');
+ }catch(e){console.error(e);alert('Не удалось добавить изображение талисмана или сформировать Word. Проверьте подключение и повторите попытку.')}
 });
+
 document.getElementById('exportPdf').addEventListener('click',()=>{
- const previous=document.title;document.title='Смета златахаус';window.print();setTimeout(()=>{document.title=previous},1000);
+ const previous=document.title;document.title='Смета ZLATAHAUS';window.print();setTimeout(()=>{document.title=previous},1000);
 });
 
 document.getElementById('reset').addEventListener('click',()=>{body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
