@@ -67,6 +67,13 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <tr><td>Подсветка LED с блоком</td><td>компл.</td><td>3 500 ₽</td><td><button class="secondary no-print" data-price="led">＋</button></td></tr>
 </tbody></table></div></div>
 
+<div class="panel" id="otherWorkPanel">
+<h2>Фурнитура и прочие работы</h2>
+<p class="note">Выберите необходимые работы, укажите количество и при необходимости отредактируйте стоимость за единицу.</p>
+<div id="otherWorkServices" class="appliance-list"></div>
+<div class="actions no-print"><button type="button" class="secondary" id="addOtherWork">＋ Добавить вид работ</button></div>
+<p class="note" id="otherWorkTotal">Выбрано работ: 0 · Итого: 0 ₽</p>
+</div>
 <div class="panel" id="appliancePanel">
 <h2>Встраиваемая техника и монтажные работы</h2>
 <p class="note">Отметьте нужные услуги, укажите количество и при необходимости измените цену. Стоимость автоматически включится в общую смету.</p>
@@ -96,6 +103,51 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/dist/index.umd.js"></script>
 <script>
 
+const otherWorkCatalog=[
+["Установка волшебного уголка",2500],
+["Установка корзин и сеток",2000],
+["Установка мусорного ведра",1500],
+["Установка системы хранения",2000],
+["Уборка помещения до монтажа",500],
+["Выезд в магазин за расходниками",2000],
+["Встреча курьера с приёмкой и подъёмом",1500],
+["Вынос мусора",3000],
+["Выезд за город (за 1 км)",50]
+];
+let customOtherWorkId=0;
+function otherWorkRow(name,price,id){
+ return '<div class="appliance-item" data-other-work="'+escapeHtml(id)+'"><label class="appliance-name"><input class="other-work-check" type="checkbox"><span>'+escapeHtml(name)+'</span></label><div class="appliance-controls"><label>Кол-во, ед.</label><input class="other-work-qty" type="number" min="0" step="1" value="1"></div><div class="appliance-controls"><label>Цена, ₽/ед.</label><input class="other-work-price" type="number" min="0" step="50" value="'+price+'"></div></div>';
+}
+function renderOtherWorks(){
+ const host=document.getElementById('otherWorkServices');
+ host.innerHTML=otherWorkCatalog.map((item,i)=>otherWorkRow(item[0],item[1],i)).join('');
+ host.querySelectorAll('.appliance-item').forEach(row=>bindOtherWorkRow(row));
+ updateOtherWorkTotal();
+}
+function bindOtherWorkRow(row){
+ row.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{
+  row.classList.toggle('selected',row.querySelector('.other-work-check').checked);
+  calculate();updateOtherWorkTotal();
+ }));
+}
+function selectedOtherWorks(){
+ return [...document.querySelectorAll('#otherWorkServices .appliance-item')].filter(row=>row.querySelector('.other-work-check').checked).map(row=>({
+  name:row.querySelector('.appliance-name span').textContent.trim(),cat:'Фурнитура и прочие работы',
+  qty:Math.max(0,+row.querySelector('.other-work-qty').value||0),price:Math.max(0,+row.querySelector('.other-work-price').value||0)
+ })).filter(x=>x.qty>0);
+}
+function updateOtherWorkTotal(){
+ const items=selectedOtherWorks(),sum=items.reduce((s,x)=>s+x.qty*x.price,0);
+ const el=document.getElementById('otherWorkTotal');if(el)el.textContent='Выбрано работ: '+items.length+' · Итого: '+rub(sum);
+}
+document.getElementById('addOtherWork').addEventListener('click',()=>{
+ const name=prompt('Название работы или услуги:');if(!name||!name.trim())return;
+ const price=Math.max(0,Number(prompt('Цена за единицу, ₽:','0'))||0);
+ const host=document.getElementById('otherWorkServices');
+ host.insertAdjacentHTML('beforeend',otherWorkRow(name.trim(),price,'custom-'+(++customOtherWorkId)));
+ const row=host.lastElementChild;row.querySelector('.other-work-check').checked=true;row.classList.add('selected');
+ bindOtherWorkRow(row);calculate();updateOtherWorkTotal();
+});
 const applianceCatalog=[
 ["Установка варочной панели",1700],
 ["Установка духового шкафа",1200],
@@ -160,7 +212,7 @@ function addRow(name='',cat='Материал',qty=1,price=0){
 }
 function rows(){return [...body.querySelectorAll('tr')]}
 function calculate(){
- let base=selectedAppliances().reduce((s,x)=>s+x.qty*x.price,0);rows().forEach(tr=>{const q=+tr.querySelector('.qty').value||0,p=+tr.querySelector('.price').value||0,s=q*p;base+=s;tr.querySelector('.sum').textContent=rub(s)});
+ let base=selectedAppliances().reduce((s,x)=>s+x.qty*x.price,0)+selectedOtherWorks().reduce((s,x)=>s+x.qty*x.price,0);rows().forEach(tr=>{const q=+tr.querySelector('.qty').value||0,p=+tr.querySelector('.price').value||0,s=q*p;base+=s;tr.querySelector('.sum').textContent=rub(s)});
  const m=Math.max(0,+document.getElementById('margin').value||0)/100;
  const manualDiscount=Math.min(100,Math.max(0,+document.getElementById('discount').value||0))/100;const d=document.getElementById('fullPrepay').checked?0.10:manualDiscount;
  const markup=base*m, before=base+markup, disc=before*d, grand=before-disc;
@@ -171,7 +223,7 @@ document.getElementById('margin').addEventListener('input',calculate);document.g
 
 function getEstimateExportData(){
  const items=rows().map(tr=>{const name=tr.querySelector('.name').value.trim(),cat=tr.querySelector('.cat').value,qty=+tr.querySelector('.qty').value||0,price=+tr.querySelector('.price').value||0;return {name,cat,qty,price,sum:qty*price}}).filter(x=>x.name||x.qty||x.price);
- items.push(...selectedAppliances().map(x=>({...x,sum:x.qty*x.price})));
+ items.push(...selectedAppliances().map(x=>({...x,sum:x.qty*x.price})),...selectedOtherWorks().map(x=>({...x,sum:x.qty*x.price})));
  const base=items.reduce((s,x)=>s+x.sum,0),margin=Math.max(0,+document.getElementById('margin').value||0),discount=document.getElementById('fullPrepay').checked?10:Math.min(100,Math.max(0,+document.getElementById('discount').value||0));
  const markup=base*margin/100,discountSum=(base+markup)*discount/100,grand=base+markup-discountSum;
  return {client:document.getElementById('client').value.trim()||'Не указан',kind:document.getElementById('kind').value,margin,discount,prepay:document.getElementById('fullPrepay').checked,items,base,markup,discountSum,grand,date:new Date().toLocaleDateString('ru-RU')};
@@ -224,13 +276,14 @@ document.getElementById('exportPdf').addEventListener('click',()=>{
  const previous=document.title;document.title='Смета ZLATAHAUS';window.print();setTimeout(()=>{document.title=previous},1000);
 });
 
-document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.appliance-check').forEach(x=>x.checked=false);updateApplianceTotal();body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.appliance-check,.other-work-check').forEach(x=>x.checked=false);updateApplianceTotal();updateOtherWorkTotal();body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
 document.getElementById('csv').addEventListener('click',()=>{
  const data=[['Наименование','Категория','Количество','Цена за единицу','Сумма'],...rows().map(tr=>[tr.querySelector('.name').value,tr.querySelector('.cat').value,tr.querySelector('.qty').value,tr.querySelector('.price').value,(+tr.querySelector('.qty').value||0)*(+tr.querySelector('.price').value||0)])];
  const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='zlatahaus-smeta.csv';a.click();URL.revokeObjectURL(a.href);
 });
 renderAppliances();
+renderOtherWorks();
 if(!loadDresserFromRequest())starter.forEach(r=>addRow(...r));
 function loadDresserFromRequest(){return loadFurnitureFromRequest()}
 function loadFurnitureFromRequest(){
