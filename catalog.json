@@ -194,26 +194,26 @@
   },
   "portfolio": [
     {
-      "src": "kitchen-01.webp",
-      "alt": "Интерьер кухни ZLATAHAUS",
+      "src": "kitchen-02.webp",
+      "alt": "Пример проекта ZLATAHAUS — Кухни",
       "category": "Кухни",
       "caption": "Кухня — тёплые натуральные фактуры"
     },
     {
-      "src": "wardrobe-01.webp",
-      "alt": "Интерьер со встроенным шкафом ZLATAHAUS",
+      "src": "wardrobe-02.webp",
+      "alt": "Пример проекта ZLATAHAUS — Шкафы",
       "category": "Шкафы",
       "caption": "Встроенный шкаф — лаконичные фасады"
     },
     {
-      "src": "closet-01.webp",
-      "alt": "Интерьер гардеробной ZLATAHAUS",
+      "src": "closet-02.webp",
+      "alt": "Пример проекта ZLATAHAUS — Гардеробные",
       "category": "Гардеробные",
       "caption": "Гардеробная — продуманное хранение"
     },
     {
-      "src": "living-01.webp",
-      "alt": "Интерьер гостиной ZLATAHAUS",
+      "src": "living-02.webp",
+      "alt": "Пример проекта ZLATAHAUS — Гостиные",
       "category": "Гостиные",
       "caption": "Гостиная — мебельная композиция"
     }
