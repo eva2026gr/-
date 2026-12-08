@@ -108,3 +108,20 @@ footer{background:#2c211a}
 .messenger-max{background:#7865d8}.messenger-telegram{background:#279bd3}.messenger-whatsapp{background:#269b58}
 @media(max-width:600px){.messenger-rail{right:10px;top:auto;bottom:18px;transform:none;gap:8px}.messenger-link{width:43px;height:43px}.messenger-link span{display:none}}
 @media(prefers-reduced-motion:reduce){.messenger-link,.messenger-link span{transition:none}}
+
+
+/* ZLATAHAUS portfolio gallery */
+.works-section{background:#f4eee6}
+.works-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.work-card{position:relative;display:block;width:100%;height:265px;padding:0;border:0;border-radius:12px;overflow:hidden;text-align:left;background:#dfd2c2;cursor:pointer;isolation:isolate;box-shadow:var(--shadow)}
+.work-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(24,18,14,.78));z-index:0}
+.work-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s ease;z-index:-1}
+.work-card:hover img,.work-card:focus-visible img{transform:scale(1.07)}
+.work-zoom{position:absolute;right:13px;top:13px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fffaf0ed;color:#6b472b;font-size:23px;z-index:1;transition:transform .25s,background .25s}
+.work-card:hover .work-zoom{transform:rotate(90deg);background:var(--terra);color:white}
+.work-caption{position:absolute;left:16px;right:14px;bottom:15px;z-index:1;color:#fff;display:flex;flex-direction:column;gap:4px}
+.work-caption small{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#f1d8b8}
+.work-caption b{font:500 19px 'Playfair Display'}
+.works-note{font-size:11px;color:var(--muted);margin:18px 0 0;line-height:1.7}
+@media(max-width:900px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-card{height:240px}}
+@media(max-width:520px){.works-grid{gap:10px}.work-card{height:190px}.work-caption b{font-size:16px}.work-caption{left:11px;bottom:11px}}
