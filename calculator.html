@@ -18,7 +18,16 @@ button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:poin
 button.secondary{background:var(--soft);color:var(--ink)}button.remove{background:#f8e9e4;color:#8b3c2b;padding:8px 11px}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700}td input{min-width:80px;padding:8px}td:first-child{min-width:210px}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.total{background:var(--soft);border-radius:12px;padding:14px}.total span{display:block;color:var(--muted);font-size:13px}.total strong{font-size:22px}
-.note{font-size:13px;color:var(--muted)}.warning{border-left:4px solid var(--accent);padding:10px 14px;background:#fbf4ed;border-radius:0 9px 9px 0;color:#694b36}
+.note{font-size:13px;color:var(--muted)}
+.appliance-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.appliance-item{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 74px 110px;gap:9px;align-items:center}
+.appliance-name{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:13px}
+.appliance-name input{width:auto;margin:3px 0 0;accent-color:var(--ink)}
+.appliance-controls label{font-size:10px;margin-bottom:3px}
+.appliance-controls input{padding:7px;font-size:13px}
+.appliance-item:not(.selected){opacity:.78;background:#fcfcfa}
+@media(max-width:520px){.appliance-item{grid-template-columns:1fr 1fr}.appliance-name{grid-column:1/-1}}
+.warning{border-left:4px solid var(--accent);padding:10px 14px;background:#fbf4ed;border-radius:0 9px 9px 0;color:#694b36}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 @media(max-width:600px){.brand-mascot{width:78px;height:78px}}@media print{.brand-head{display:flex!important}.brand-mascot{width:92px;height:92px;print-color-adjust:exact;-webkit-print-color-adjust:exact}#priceLibrary,.intro,.prepay-note{display:none!important}body{background:#fff}header{background:#fff;color:#000;padding:10px 0}header p,.actions,.no-print{display:none!important}.panel{box-shadow:none;break-inside:avoid;border:1px solid #ccc}main{padding:0}.table-wrap{overflow:visible}table{min-width:0}td input{border:0;padding:0}button{display:none}}
 </style>
@@ -57,6 +66,14 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <tr><td>Опора / ножка регулируемая</td><td>шт.</td><td>250 ₽</td><td><button class="secondary no-print" data-price="leg">＋</button></td></tr>
 <tr><td>Подсветка LED с блоком</td><td>компл.</td><td>3 500 ₽</td><td><button class="secondary no-print" data-price="led">＋</button></td></tr>
 </tbody></table></div></div>
+
+<div class="panel" id="appliancePanel">
+<h2>Встраиваемая техника и монтажные работы</h2>
+<p class="note">Отметьте нужные услуги, укажите количество и при необходимости измените цену. Стоимость автоматически включится в общую смету.</p>
+<div id="applianceServices" class="appliance-list"></div>
+<div class="actions no-print"><button type="button" class="secondary" id="addAppliance">＋ Добавить вид работ</button></div>
+<p class="note" id="applianceTotal">Выбрано услуг: 0 · Итого: 0 ₽</p>
+</div>
 <div class="panel">
 <div class="row" style="justify-content:space-between"><h2>Позиции сметы</h2><button class="no-print" id="add">＋ Добавить позицию</button></div>
 <div class="table-wrap"><table><thead><tr><th>Наименование</th><th>Категория</th><th>Кол-во</th><th>Цена за ед., ₽</th><th>Сумма, ₽</th><th class="no-print"></th></tr></thead><tbody id="items"></tbody></table></div>
@@ -78,6 +95,49 @@ button.secondary{background:var(--soft);color:var(--ink)}button.remove{backgroun
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/dist/index.umd.js"></script>
 <script>
+
+const applianceCatalog=[
+["Установка варочной панели",1700],
+["Установка духового шкафа",1200],
+["Установка вытяжки (без вывода в вентиляцию)",2000],
+["Прокладка вентканала (гофра/пластик)",2000],
+["Установка ПММ/стиралки + навеска фасада",2500],
+["Подключение посудомойки/стиральной машины",1500],
+["Установка встроенного холодильника + фасады",3000],
+["Перенавеска двери холодильника (1 дверь)",500],
+["Установка морозильной камеры/винного шкафа",2500],
+["Установка встраиваемой СВЧ/кофемашины",2000]
+];
+let customApplianceId=0;
+function renderAppliances(){
+ const host=document.getElementById('applianceServices');
+ host.innerHTML=applianceCatalog.map((item,i)=>applianceRow(item[0],item[1],i)).join('');
+ host.querySelectorAll('.appliance-item').forEach(row=>{
+  row.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{row.classList.toggle('selected',row.querySelector('.appliance-check').checked);calculate();updateApplianceTotal()}));
+ });
+ updateApplianceTotal();
+}
+function applianceRow(name,price,id){
+ return '<div class="appliance-item" data-appliance="'+id+'"><label class="appliance-name"><input class="appliance-check" type="checkbox"><span>'+escapeHtml(name)+'</span></label><div class="appliance-controls"><label>Кол-во, ед.</label><input class="appliance-qty" type="number" min="0" step="1" value="1"></div><div class="appliance-controls"><label>Цена, ₽/ед.</label><input class="appliance-price" type="number" min="0" step="50" value="'+price+'"></div></div>';
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function selectedAppliances(){
+ return [...document.querySelectorAll('.appliance-item')].filter(row=>row.querySelector('.appliance-check').checked).map(row=>({name:row.querySelector('.appliance-name span').textContent.trim(),cat:'Услуга',qty:Math.max(0,+row.querySelector('.appliance-qty').value||0),price:Math.max(0,+row.querySelector('.appliance-price').value||0)})).filter(x=>x.qty>0);
+}
+function updateApplianceTotal(){
+ const items=selectedAppliances(),sum=items.reduce((s,x)=>s+x.qty*x.price,0);
+ const el=document.getElementById('applianceTotal');if(el)el.textContent='Выбрано услуг: '+items.length+' · Итого: '+rub(sum);
+}
+document.getElementById('addAppliance').addEventListener('click',()=>{
+ const name=prompt('Название монтажной работы:');if(!name||!name.trim())return;
+ const price=Math.max(0,Number(prompt('Цена за единицу, ₽:','0'))||0);
+ const host=document.getElementById('applianceServices'),id='custom-'+(++customApplianceId);
+ host.insertAdjacentHTML('beforeend',applianceRow(name.trim(),price,id));
+ const row=host.lastElementChild;row.querySelector('.appliance-check').checked=true;row.classList.add('selected');
+ row.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{row.classList.toggle('selected',row.querySelector('.appliance-check').checked);calculate();updateApplianceTotal()}));
+ calculate();updateApplianceTotal();
+});
+
 const starter=[
 ['ЛДСП 16 мм, лист','Материал',4,4200],
 ['Кромка ПВХ 0,4 мм, пог. м','Материал',35,39],
@@ -100,7 +160,7 @@ function addRow(name='',cat='Материал',qty=1,price=0){
 }
 function rows(){return [...body.querySelectorAll('tr')]}
 function calculate(){
- let base=0;rows().forEach(tr=>{const q=+tr.querySelector('.qty').value||0,p=+tr.querySelector('.price').value||0,s=q*p;base+=s;tr.querySelector('.sum').textContent=rub(s)});
+ let base=selectedAppliances().reduce((s,x)=>s+x.qty*x.price,0);rows().forEach(tr=>{const q=+tr.querySelector('.qty').value||0,p=+tr.querySelector('.price').value||0,s=q*p;base+=s;tr.querySelector('.sum').textContent=rub(s)});
  const m=Math.max(0,+document.getElementById('margin').value||0)/100;
  const manualDiscount=Math.min(100,Math.max(0,+document.getElementById('discount').value||0))/100;const d=document.getElementById('fullPrepay').checked?0.10:manualDiscount;
  const markup=base*m, before=base+markup, disc=before*d, grand=before-disc;
@@ -111,6 +171,7 @@ document.getElementById('margin').addEventListener('input',calculate);document.g
 
 function getEstimateExportData(){
  const items=rows().map(tr=>{const name=tr.querySelector('.name').value.trim(),cat=tr.querySelector('.cat').value,qty=+tr.querySelector('.qty').value||0,price=+tr.querySelector('.price').value||0;return {name,cat,qty,price,sum:qty*price}}).filter(x=>x.name||x.qty||x.price);
+ items.push(...selectedAppliances().map(x=>({...x,sum:x.qty*x.price})));
  const base=items.reduce((s,x)=>s+x.sum,0),margin=Math.max(0,+document.getElementById('margin').value||0),discount=document.getElementById('fullPrepay').checked?10:Math.min(100,Math.max(0,+document.getElementById('discount').value||0));
  const markup=base*margin/100,discountSum=(base+markup)*discount/100,grand=base+markup-discountSum;
  return {client:document.getElementById('client').value.trim()||'Не указан',kind:document.getElementById('kind').value,margin,discount,prepay:document.getElementById('fullPrepay').checked,items,base,markup,discountSum,grand,date:new Date().toLocaleDateString('ru-RU')};
@@ -163,12 +224,13 @@ document.getElementById('exportPdf').addEventListener('click',()=>{
  const previous=document.title;document.title='Смета ZLATAHAUS';window.print();setTimeout(()=>{document.title=previous},1000);
 });
 
-document.getElementById('reset').addEventListener('click',()=>{body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.appliance-check').forEach(x=>x.checked=false);updateApplianceTotal();body.innerHTML='';if(location.search.includes('from=request')){loadDresserFromRequest();}else{if(location.search.includes('from=request')){loadDresserFromRequest();}else{starter.forEach(r=>addRow(...r));}}document.getElementById('margin').value=35;document.getElementById('discount').value=0;document.getElementById('fullPrepay').checked=false;document.getElementById('discount').disabled=false;calculate()});
 document.getElementById('csv').addEventListener('click',()=>{
  const data=[['Наименование','Категория','Количество','Цена за единицу','Сумма'],...rows().map(tr=>[tr.querySelector('.name').value,tr.querySelector('.cat').value,tr.querySelector('.qty').value,tr.querySelector('.price').value,(+tr.querySelector('.qty').value||0)*(+tr.querySelector('.price').value||0)])];
  const csv='\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='zlatahaus-smeta.csv';a.click();URL.revokeObjectURL(a.href);
 });
+renderAppliances();
 if(!loadDresserFromRequest())starter.forEach(r=>addRow(...r));
 function loadDresserFromRequest(){return loadFurnitureFromRequest()}
 function loadFurnitureFromRequest(){
