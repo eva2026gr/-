@@ -4,7 +4,7 @@ const rub=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maxi
 async function init(){
  try{const response=await fetch('catalog.json');if(!response.ok)throw new Error('catalog.json не загружен');catalogData=await response.json();}
  catch(err){console.error(err);$('categoryGrid').innerHTML='<p>Не удалось загрузить каталог. Проверьте, что catalog.json загружен рядом с index.html.</p>';return;}
- renderCategories();renderMaterials();renderExtras();wireUI();$('year').textContent=new Date().getFullYear();updateDeliveryCost();
+ renderCategories();renderPortfolio();renderMaterials();renderExtras();wireUI();$('year').textContent=new Date().getFullYear();updateDeliveryCost();
 }
 function renderCategories(){
  $('categoryGrid').innerHTML=catalogData.categories.map((cat,i)=>`<button class="category-card" type="button" data-category="${cat.id}" aria-expanded="false" style="animation-delay:${i*.08}s"><img src="${cat.cover}" alt="${cat.title}" loading="lazy"><span class="open-mark">＋</span><span class="cat-copy"><b>${cat.title}</b><small>${cat.subtitle}</small></span></button>`).join('');
@@ -13,9 +13,14 @@ function renderCategories(){
 function openGallery(id,button){
  const cat=catalogData.categories.find(x=>x.id===id);if(!cat)return;
  document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded',String(x===button)));
- const galleryImages=cat.images.filter(im=>im.src!==cat.cover);$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
+ const galleryImages=cat.images;$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
  activeGallery=galleryImages;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
  $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(img=>img.addEventListener('click',()=>showLightbox(+img.dataset.lightbox)));
+}
+function renderPortfolio(){
+ const items=catalogData.categories.flatMap(cat=>cat.images.map(im=>({...im,category:cat.title})));
+ $('worksGrid').innerHTML=items.map((im,i)=>`<button class="work-card" type="button" data-work-index="${i}" aria-label="Открыть: ${im.category} — ${im.caption}"><img src="${im.src}" alt="${im.alt}" loading="lazy"><span class="work-zoom">＋</span><span class="work-caption"><small>${im.category}</small><b>${im.caption}</b></span></button>`).join('');
+ $('worksGrid').querySelectorAll('[data-work-index]').forEach(btn=>btn.addEventListener('click',()=>{activeGallery=items;showLightbox(+btn.dataset.workIndex)}));
 }
 function renderMaterials(){
  $('body').innerHTML='<option value="">Нужна консультация</option>'+catalogData.bodyMaterials.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('');
