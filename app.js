@@ -13,12 +13,12 @@ function renderCategories(){
 function openGallery(id,button){
  const cat=catalogData.categories.find(x=>x.id===id);if(!cat)return;
  document.querySelectorAll('.category-card').forEach(x=>x.setAttribute('aria-expanded',String(x===button)));
- const galleryImages=cat.images;$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
+ const galleryImages=(cat.images||[]).filter((im,i,all)=>im.src&&all.findIndex(x=>x.src===im.src)===i);$('galleryTitle').textContent=cat.title;$('galleryGrid').innerHTML=galleryImages.map((im,i)=>`<figure class="gallery-item"><img src="${im.src}" alt="${im.alt}" loading="lazy" data-lightbox="${i}"><figcaption>${im.caption}</figcaption></figure>`).join('');
  activeGallery=galleryImages;$('galleryPanel').hidden=false;$('galleryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
  $('galleryGrid').querySelectorAll('[data-lightbox]').forEach(img=>img.addEventListener('click',()=>showLightbox(+img.dataset.lightbox)));
 }
 function renderPortfolio(){
- const items=catalogData.categories.flatMap(cat=>cat.images.map(im=>({...im,category:cat.title})));
+ const items=(catalogData.portfolio||[]).filter((im,i,all)=>im.src&&all.findIndex(x=>x.src===im.src)===i);
  $('worksGrid').innerHTML=items.map((im,i)=>`<button class="work-card" type="button" data-work-index="${i}" aria-label="Открыть: ${im.category} — ${im.caption}"><img src="${im.src}" alt="${im.alt}" loading="lazy"><span class="work-zoom">＋</span><span class="work-caption"><small>${im.category}</small><b>${im.caption}</b></span></button>`).join('');
  $('worksGrid').querySelectorAll('[data-work-index]').forEach(btn=>btn.addEventListener('click',()=>{activeGallery=items;showLightbox(+btn.dataset.workIndex)}));
 }
