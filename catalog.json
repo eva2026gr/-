@@ -4,10 +4,10 @@
       "id": "kitchens",
       "title": "Кухни",
       "subtitle": "Продуманная эргономика и тёплые фактуры",
-      "cover": "kitchen-01.webp",
+      "cover": "assets/images/kitchen-01.webp",
       "images": [
         {
-          "src": "kitchen-02.webp",
+          "src": "assets/images/kitchen-02.webp",
           "alt": "Дополнительный вариант дизайна: Кухни ZLATAHAUS",
           "caption": "Дополнительный вариант дизайна"
         }
@@ -17,10 +17,10 @@
       "id": "wardrobes",
       "title": "Шкафы",
       "subtitle": "Встроенные решения от стены до стены",
-      "cover": "wardrobe-01.webp",
+      "cover": "assets/images/wardrobe-01.webp",
       "images": [
         {
-          "src": "wardrobe-02.webp",
+          "src": "assets/images/wardrobe-02.webp",
           "alt": "Дополнительный вариант дизайна: Шкафы ZLATAHAUS",
           "caption": "Дополнительный вариант дизайна"
         }
@@ -30,10 +30,10 @@
       "id": "closets",
       "title": "Гардеробные",
       "subtitle": "Хранение, в котором у каждой вещи своё место",
-      "cover": "closet-01.webp",
+      "cover": "assets/images/closet-01.webp",
       "images": [
         {
-          "src": "closet-02.webp",
+          "src": "assets/images/closet-02.webp",
           "alt": "Дополнительный вариант дизайна: Гардеробные ZLATAHAUS",
           "caption": "Дополнительный вариант дизайна"
         }
@@ -43,10 +43,10 @@
       "id": "living",
       "title": "Гостиные",
       "subtitle": "Медиа-зоны и мебель для общего пространства",
-      "cover": "living-01.webp",
+      "cover": "assets/images/living-01.webp",
       "images": [
         {
-          "src": "living-02.webp",
+          "src": "assets/images/living-02.webp",
           "alt": "Дополнительный вариант дизайна: Гостиные ZLATAHAUS",
           "caption": "Дополнительный вариант дизайна"
         }
@@ -194,25 +194,25 @@
   },
   "portfolio": [
     {
-      "src": "kitchen-02.webp",
+      "src": "assets/images/kitchen-02.webp",
       "alt": "Пример проекта ZLATAHAUS — Кухни",
       "category": "Кухни",
       "caption": "Кухня — тёплые натуральные фактуры"
     },
     {
-      "src": "wardrobe-02.webp",
+      "src": "assets/images/wardrobe-02.webp",
       "alt": "Пример проекта ZLATAHAUS — Шкафы",
       "category": "Шкафы",
       "caption": "Встроенный шкаф — лаконичные фасады"
     },
     {
-      "src": "closet-02.webp",
+      "src": "assets/images/closet-02.webp",
       "alt": "Пример проекта ZLATAHAUS — Гардеробные",
       "category": "Гардеробные",
       "caption": "Гардеробная — продуманное хранение"
     },
     {
-      "src": "living-02.webp",
+      "src": "assets/images/living-02.webp",
       "alt": "Пример проекта ZLATAHAUS — Гостиные",
       "category": "Гостиные",
       "caption": "Гостиная — мебельная композиция"

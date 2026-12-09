@@ -11,7 +11,7 @@ body{background:#fffaf5;color:var(--ink)}
 .nav-cta,.btn{background:var(--terra);border-color:var(--terra);border-radius:999px;color:#fff}
 .nav-cta:hover,.btn:hover{background:#9e6428;border-color:#9e6428}
 .hero-reference{position:relative;min-height:570px;padding:0;display:flex;align-items:center;isolation:isolate;background:#ead4bf;overflow:hidden}
-.hero-photo{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(255,246,236,.96) 0%,rgba(255,246,236,.88) 27%,rgba(255,246,236,.2) 53%,rgba(48,28,14,.06) 100%),url("hero-zlatahaus.webp");background-size:cover;background-position:center 30%}
+.hero-photo{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(255,246,236,.96) 0%,rgba(255,246,236,.88) 27%,rgba(255,246,236,.2) 53%,rgba(48,28,14,.06) 100%),url("assets/images/hero-zlatahaus.webp");background-size:cover;background-position:center 30%}
 .hero-reference:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(75,43,20,.12),transparent 25%)}
 .hero-reference .hero-grid{width:100%;padding-top:62px;padding-bottom:58px;display:block}
 .hero-reference .hero-copy{max-width:560px}
@@ -38,7 +38,7 @@ body{background:#fffaf5;color:var(--ink)}
 .section{padding:74px 0}
 .section-head h2,.section h2{color:#2d1d14}
 .closing-banner{position:relative;min-height:225px;display:flex;align-items:center;overflow:hidden;background:#e8d0b8;isolation:isolate}
-.closing-photo{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(248,231,214,.96),rgba(248,231,214,.84) 43%,rgba(248,231,214,.12)),url("hero-zlatahaus.webp");background-size:cover;background-position:center 68%}
+.closing-photo{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(248,231,214,.96),rgba(248,231,214,.84) 43%,rgba(248,231,214,.12)),url("assets/images/hero-zlatahaus.webp");background-size:cover;background-position:center 68%}
 .closing-content{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:35px;padding-bottom:35px}
 .closing-content h2{font:clamp(28px,3.2vw,42px)/1.15 'Playfair Display';margin:0;color:#2d1d14}
 .closing-content .btn{white-space:nowrap}
@@ -53,7 +53,7 @@ footer{background:#2c211a}
 @media(max-width:600px){
  .hero-reference{min-height:610px;align-items:flex-start}
  .hero-reference .hero-grid{padding-top:46px;padding-bottom:38px}
- .hero-photo{background-image:linear-gradient(90deg,rgba(255,246,236,.97) 0%,rgba(255,246,236,.83) 54%,rgba(255,246,236,.15) 100%),url("hero-zlatahaus.webp");background-position:62% center}
+ .hero-photo{background-image:linear-gradient(90deg,rgba(255,246,236,.97) 0%,rgba(255,246,236,.83) 54%,rgba(255,246,236,.15) 100%),url("assets/images/hero-zlatahaus.webp");background-position:62% center}
  .hero-reference h1{font-size:50px}
  .hero-reference p{font-size:14px;max-width:310px}
  .hero-reference .hero-meta{max-width:260px;gap:9px}
